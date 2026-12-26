@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#282060">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Bir Pati Kala · Nilüfer Yuva</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;color:#fff9f1;background:#201b49;font:600 16px 'Arial Rounded MT Bold',ui-rounded,'Trebuchet MS',system-ui,sans-serif}body{background:radial-gradient(ellipse at 50% 35%,#9e619a 1%,#453c81 42%,#19183f 90%);overflow:hidden}
+button,textarea{font:inherit;color:inherit}button{outline-offset:4px;touch-action:manipulation;border:0;cursor:pointer;user-select:none;display:inline-flex;justify-content:center;align-items:center;gap:9px;transition:filter .15s,transform .12s;min-height:44px;padding:0 12px;background:transparent;border-radius:18px}button:hover{filter:brightness(1.1)}button:active{transform:translateY(3px) scale(.96)}button:disabled{opacity:.47;cursor:auto}button:focus-visible{outline:3px solid #ffe785}svg{display:block}button svg{width:24px;height:24px;flex-shrink:0}button strong{font-weight:900}h1,h2,p{margin:0;text-wrap:balance}h2{font-size:26px;line-height:1.1;letter-spacing:-.7px}p{line-height:1.45}small{font-size:14px}#shell{position:relative;width:min(100%,max(480px,58vh));height:100%;height:100dvh;overflow:hidden;margin:auto;isolation:isolate;box-shadow:0 0 80px #15092780;user-select:none;-webkit-user-select:none}
+#scene,#scene>svg,#shade,#screen,#layer{position:absolute;inset:0;width:100%;height:100%}#scene,#shade{z-index:-1;pointer-events:none}#shade{background:linear-gradient(#181443ad,#35266360 21%,#334380cb 38%,#21215c95 100%);opacity:0;transition:opacity .4s}.playing #shade{opacity:1}
+#screen{padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;flex-direction:column;justify-content:space-between}#layer:empty{display:none}#layer{background:#140f3fc7;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:15px;z-index:5}
+.icon{border-radius:50%;width:44px;padding:0;min-height:44px;background:#2c205ec9;box-shadow:inset 0 1px 0 #ffffff40,0 2px 0 #1915407d}header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px}header .text{font-size:14px;background:#291e5bbb;box-shadow:inset 0 1px 0 #ffffff40;border-radius:22px}header .text svg{width:22px}
+#title{position:absolute;top:9.4%;text-align:center;color:#fff9db;font-size:min(14.2vw,7.5vh,80px);line-height:.96;letter-spacing:-.055em;text-shadow:0 4px 0 #532556,0 6px 0 #412047,0 10px 15px #26144570;-webkit-text-stroke:.024em #fffae5;transform:rotate(-3deg);font-weight:1000}#title b{display:block;color:#ffdf85;font-weight:1000;font-size:1.13em;-webkit-text-stroke:.025em #ffde7a}#hero{width:min(105%,53vh);position:absolute;top:40.6%;transform:translateY(-50%);pointer-events:none}#hero svg{width:100%;animation:bob 4.2s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-5px)}}@keyframes appear{0%{opacity:0;transform:translateY(20px) scale(.94)}}@keyframes bounce{45%{transform:translateY(-17%) rotate(6deg)}}@keyframes flash{50%{transform:scale(1.16)}}@keyframes arrive{0%{opacity:0;transform:scale(.7)}60%{transform:scale(1.08)}}@keyframes firefly{50%{opacity:.25;transform:translateY(-12px)}}.fly{position:absolute;pointer-events:none;animation:firefly 3s ease-in-out infinite;width:4px;height:4px;border-radius:50%;background:#fff8bd;box-shadow:0 0 9px #ffc354,0 0 23px #ffab33}
+.menu{position:absolute;top:59%;bottom:max(2.4%,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:min(82%,360px);text-align:center;animation:appear .5s ease-out}.menu p{font-size:clamp(15px,2.1vh,19px);line-height:1.25;text-shadow:0 2px 5px #27224d}.big{border:2.5px solid #39204e;box-shadow:inset 0 3px 0 #ffffff77,0 4px 0 #341f52,0 7px 9px #27184045;background:linear-gradient(#ff91a7,#ff7695);color:#39183f;font-size:clamp(18px,2.6vh,22px);letter-spacing:-.4px;border-radius:23px;height:clamp(48px,7.9vh,70px);width:100%;font-weight:900}.big svg{width:31px;height:31px}.butter{background:linear-gradient(#fff3b0,#ffda7d)}.low{font-size:15px;line-height:1.15;gap:6px;min-height:42px}.low svg{width:21px}.panel{padding:24px 21px 22px;width:min(100%,405px);max-height:100%;overflow:auto;background:#fff8eb;color:#362348;border:3px solid #3d275b;box-shadow:inset 0 0 0 4px #ffe1c9,0 6px #321e52,0 18px 40px #0c09365e;border-radius:32px;animation:appear .24s ease-out;position:relative;text-align:center;display:flex;flex-direction:column;gap:15px;overscroll-behavior:contain}.panel>*{flex-shrink:0}.panel .icon{color:#493553;background:#efdeda;box-shadow:none}.panel .big{height:54px;font-size:18px}.panel h2{margin:5px auto}.panel p{font-size:16px;line-height:1.45}.panel small{color:#785067}.panel .topbar{display:flex;align-items:center;justify-content:space-between}.panel .topbar h2{margin-left:3px;font-size:23px}.panel .low{background:#f5e4d8}.details{display:flex;flex-direction:column;gap:10px;text-align:left}textarea{width:100%;resize:vertical;min-height:135px;border:2px solid #d49495;border-radius:15px;background:white;padding:14px;user-select:text;-webkit-user-select:text;font-size:17px;line-height:1.4}.notice{display:block;position:absolute;z-index:8;pointer-events:none;bottom:29%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:10px 14px;border-radius:20px;background:#25184f;color:#fff3cd;text-align:center;box-shadow:0 3px 15px #15102b44}.notice:empty{display:none}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.lvl{background:#f1dfdd;color:#684359;display:flex;flex-direction:column;padding:8px 4px;gap:1px;font-size:19px;min-height:64px}.lvl.active{background:#ffd073;box-shadow:inset 0 -3px #e99e67}.lvl.done{background:#a7ecd1}.lvl small{font-size:13px;line-height:16px}.lvl svg{width:19px;height:19px}.note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:18px;padding:14px 11px;border-radius:20px;background:#ffeade;color:#572e46}.winpic{display:block;width:178px;max-height:19vh;align-self:center;animation:arrive .5s ease-out}.pill{color:#712945;font-size:14px}.winact{display:flex;gap:8px}.winact button{flex:1}.levelhead{display:flex;flex-direction:column;gap:3px;text-align:center}.levelhead strong{font-size:18px}.levelhead small{color:#ffdf97;letter-spacing:1px;font-weight:800}.stats{display:flex;align-items:center;justify-content:center;gap:22px;color:#fff6ea;font-weight:700;font-size:15px;background:#251b50a3;border-radius:20px;padding:7px 17px;margin:7px 0 3px}.stats span{display:flex;align-items:center;gap:6px;white-space:nowrap}.stats svg{width:25px;height:23px}.stats b{color:#ffe296}
+.field{flex:1;min-height:0;display:grid;width:100%;place-items:center;container-type:size;position:relative;touch-action:none}#pond{position:relative;width:100%;max-width:52vh;width:min(100cqw,97cqh);max-width:min(100cqw,97cqh);aspect-ratio:1;touch-action:none}#pond>svg{width:100%;height:100%}#pond .piece{position:absolute;width:20%;height:20%;transition:top .21s ease,left .21s ease;pointer-events:none}#pond .piece svg{width:100%;height:100%;overflow:visible}.piece.letter svg{animation:bob 2.6s infinite ease-in-out;filter:drop-shadow(0 0 5px #ffce6f)}.piece.kitty svg.move{animation:bounce .23s ease}.piece.kitty{z-index:2}.piece.letter{z-index:1}.piece.meet{z-index:3;animation:arrive .38s ease-out}
+.help{display:grid;place-items:center;text-align:center;width:100%;max-width:450px;line-height:1.3;min-height:43px;font-size:15px;text-shadow:0 1px 4px #20183e;white-space:pre-line}.help.hinted{color:#ffe28f}.controls{display:flex;flex-direction:row;justify-content:center;gap:clamp(10px,6vw,46px);width:100%;align-items:center;flex-shrink:0;margin:4px 0 7px}.padwrap{display:flex;flex-direction:column;gap:5px;align-items:center}.padwrap small{color:#ffe393;font-weight:800}.padwrap:nth-child(2) small{color:#9afbea}.cross{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;width:clamp(138px,20vh,181px);max-width:43vw;aspect-ratio:1}.cross button{touch-action:none;min-height:0;height:100%;aspect-ratio:1;padding:0;background:#ffda8b;color:#4b2b56;border-radius:34%;box-shadow:inset 0 3px #fff5cf90,inset 0 -3px #ce715c66,0 2px #271947}.cross button:nth-child(1){grid-area:1 / 2}.cross button:nth-child(2){grid-area:2 / 3}.cross button:nth-child(3){grid-area:3 / 2}.cross button:nth-child(4){grid-area:2 / 1}.cross button:nth-child(5),.cross .center{grid-area:2 / 2}.cross .center{display:grid;place-items:center}.cross .center svg{width:82%}.padwrap:nth-child(2) button{background:#86e8d6}.cross button.picked{background:#ff7099;color:white;outline:2px solid white}.cross button svg{width:62%;height:62%}.tools{display:flex;justify-content:space-between;gap:6px;width:100%;max-width:403px}.tools button{padding:0 10px;gap:5px;min-height:44px;font-size:14px;background:#1915429e;flex:1;white-space:nowrap}.tools svg{width:20px}.tools button:last-child{color:#ffe399}
+@media(max-height:680px){.help{font-size:14px;min-height:36px}.controls{margin:1px 0 4px}.stats{margin:3px;padding:4px 13px}.cross{width:130px}.levelhead strong{font-size:16px}.menu{bottom:0;top:58%}.panel{gap:12px;padding:17px}.menu .big{height:48px}.tools button{font-size:13px;padding:0 5px}#title{top:11%}}
+@media(max-width:355px){.tools button{font-size:13px;padding:0 6px}.stats{gap:13px}.panel{padding:14px}.help{font-size:14px}.controls{gap:14px}.cross{max-width:42vw}.menu{width:87%}.levelhead strong{font-size:16px}}
+@media(orientation:landscape) and (max-height:560px){#shell{width:100%;max-width:910px}.playing #screen{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto 1fr auto auto;column-gap:12px}.playing header{grid-area:1/1}.field{grid-area:2/1/5/2;height:100%}.controls{grid-area:2/2}.cross{width:min(17vw,38vh)}.stats{grid-area:1/2}.help{grid-area:3/2}.tools{grid-area:4/2}.tools button{padding:2px;font-size:12px}.tools svg{display:none}.menu{width:43%;left:52%;top:17%;bottom:4%}#title{top:7%;left:16%;font-size:9vh}#hero{left:1%;width:49%;top:59%}.menu p{font-size:14px}.menu .big{height:15vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Nilüfer Yuva */
+#shell{width:min(100%,max(480px,55vh));background:linear-gradient(180deg,transparent 42%,#1b16464d 74%,#19123b80)}
+#screen{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.lobby{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;text-align:center;min-height:0}
+.lobby header{flex:none}.wordmark{color:#fff3d9;text-shadow:0 3px #302051;font-weight:950;letter-spacing:-.5px;font-size:clamp(19px,3vh,26px)}
+.intro{padding:1vh 0 0;line-height:1.1;text-shadow:0 3px 1px #4d2153}
+.intro h1{font-size:clamp(36px,min(10vw,6vh),62px);font-weight:1000;color:#ffdf86;letter-spacing:-.055em;line-height:1.07;-webkit-text-stroke:.03em #ffdf86;text-shadow:0 3px 0 #602355,0 6px 0 #40234d;transform:rotate(-2deg);margin:0 0 .35em}
+.intro p{font-weight:800;font-size:clamp(16px,2.4vh,22px)}
+.opening,.islet{position:relative;width:100%;display:grid;place-items:center;min-height:0;flex:1;max-height:41vh}
+.opening svg,.islet #pet,.islet #pet svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;min-height:0;padding:0}
+.opening svg,.breathing{animation:alive 3.8s ease-in-out infinite;transform-origin:50% 58%}.islet #pet:active{transform:scale(.96)}.islet #pet:hover{filter:none}
+@keyframes alive{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px) scale(1.015)}}
+.launch{width:min(93%,374px);display:flex;flex-direction:column;align-items:stretch;gap:clamp(10px,1.9vh,22px);padding-bottom:1vh}
+.launch p{font-size:clamp(15px,2.2vh,20px);line-height:1.3;text-shadow:0 2px 3px #181940}
+.rank{width:min(93%,390px);margin:auto;display:flex;flex-direction:column;align-items:center;padding-bottom:1.5vh}
+.name{font-size:clamp(24px,4.25vh,43px);letter-spacing:-.045em;font-weight:950;min-height:38px;line-height:1.25;color:#ffedb1;max-width:100%;overflow-wrap:anywhere;text-shadow:0 3px #492050}
+.name svg{width:18px;opacity:.9}
+.xp{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:4px 12px 4px 6px;background:#30215dc9;border-radius:22px;box-shadow:0 1px #ffb8cf3b}
+.xp b{display:flex;align-items:center;gap:3px;color:#fff6e0;font-size:17px}.xp svg{width:29px;height:29px}.xp small{font-size:13px;font-weight:800;white-space:nowrap}
+.bar{background:#1d173e;flex:1;height:13px;overflow:hidden;border-radius:17px;border:2px solid #291d4e}.bar i{display:block;height:100%;background:linear-gradient(90deg,#fe6d94,#ffdea0);border-radius:22px}
+.speech{min-height:39px;display:flex;align-items:center;justify-content:center;max-width:97%;background:#fff1d9;border:2px solid #382457;color:#392044;padding:9px 14px;font-size:clamp(14px,1.95vh,17px);line-height:1.23;border-radius:22px;box-shadow:0 3px #27174660;position:relative;text-align:center;text-wrap:balance}
+.speech:before{content:"";position:absolute;height:12px;width:12px;background:#fff1d9;top:-8px;left:calc(50% - 6px);transform:rotate(45deg);border-top:2px solid #382457;border-left:2px solid #382457}
+.actions{display:grid;width:min(100%,425px);grid-template-columns:repeat(4,1fr);gap:5px;padding:5px 0}
+.mini{display:flex;flex-flow:column;min-height:58px;font-size:14px;font-weight:780;letter-spacing:-.3px;padding:4px 0;gap:2px;background:#29205ca6;border:1px solid #dad5ff42;color:#fff8e9;box-shadow:0 3px 0 #21174280}
+.mini svg{width:clamp(33px,min(5.85vh,12vw),55px);height:clamp(33px,min(5.85vh,12vw),55px)}
+.playbuttons{display:grid;width:min(100%,425px);gap:10px;grid-template-columns:1.15fr 1fr}
+.playbuttons .big{padding:0 5px;gap:5px;font-size:clamp(15px,min(4.4vw,2.5vh),20px);letter-spacing:-.55px;height:clamp(52px,7.7vh,68px)}
+.playbuttons svg{width:32px;height:32px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:4px;width:min(100%,425px);padding-top:4px}
+.foot .low{flex:1;min-height:44px;font-size:14px;padding:0 4px;gap:4px;color:#ffefd9}.foot svg{width:20px;height:22px}
+.foot button:nth-child(2) svg{height:28px;width:28px}
+.panel{gap:13px;scrollbar-width:thin}.panel>.pod,.panel>.baby{height:clamp(88px,16vh,150px);max-width:100%;margin:auto;animation:arrive .45s ease-out}
+.editlabel{font-size:14px;color:#68415c;text-align:left}
+input{width:100%;border:2px solid #dfb1af;border-radius:14px;padding:12px;margin-top:4px;background:#fff;color:#361f49;user-select:text;-webkit-user-select:text;display:block;font:inherit;font-size:17px}
+.option,.dress{background:#f8e5dc;color:#392044;border-radius:18px;font-size:16px;box-shadow:0 3px #e6c3b8;padding:9px;flex-direction:column;font-weight:800}
+.option svg{width:56px;height:56px}.opt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.row{flex-direction:row;justify-content:flex-start;gap:13px;text-align:left;min-height:56px;padding-inline:15px}
+.row strong{background:#ffbbba;display:grid;place-items:center;width:33px;height:33px;border-radius:50%;flex-shrink:0}
+.row svg{width:36px;height:36px}
+.pass{font:800 clamp(16px,4vw,21px) monospace;line-height:1.5;background:#35215a;color:#ffebaa;border-radius:17px;padding:12px 2px;letter-spacing:0;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.dress{padding:7px 2px;gap:2px;font-size:14px}.dress:disabled{opacity:.68}.dress svg{width:100%;height:55px;overflow:visible}.dress small{font-size:13px}.wearing{background:#b6f2db;box-shadow:0 3px #71c6b2}
+.memory{background:#f7e3dc;padding:13px;border-radius:17px;text-align:left;display:flex;flex-direction:column;gap:5px}.memory p{color:#99395e}.memory small{font-size:13px}
+.bugs{display:flex;justify-content:center;gap:5px}.bugs svg{width:68px;height:68px}
+.hunt #shade{opacity:.5}.hunt header{font-size:22px;color:#ffefb9}.hunt .time{flex:none;width:96%;margin:15px 0 0;height:15px}
+#meadow{flex:1;width:100%;position:relative;overflow:hidden;touch-action:none;margin:4px 0 16px}
+.mote{position:absolute;width:clamp(66px,21%,92px);aspect-ratio:1;transform:translate(-50%,-50%);display:block;touch-action:none;padding:0;font-size:30px;text-shadow:0 2px #602056;will-change:top,left;transition:none}.mote svg{width:100%;height:100%;pointer-events:none}
+.mote:active{transform:translate(-50%,-50%) scale(.96)}.mote.caught{pointer-events:none;animation:points .48s ease both;color:#fff8a5}
+@keyframes points{100%{opacity:0;transform:translate(-50%,-76%) scale(1.6)}}
+.cake{height:min(27vh,203px);width:100%}.cake svg{width:100%;height:100%}.flame{animation:alive 1.5s infinite;transform-origin:50% 16%}
+@media(max-width:376px){.mini,.foot .low{font-size:13px}.pass{font-size:15px}.playbuttons .big{font-size:15px}.playbuttons svg{width:26px}.option{font-size:14px}.option svg{width:39px;height:39px}.rank{padding-bottom:0}.foot svg{width:16px}}
+@media(max-height:685px){.lobby{gap:3px}.rank{padding-bottom:0}.mini{min-height:51px}.actions{padding:4px 0}.intro{padding:0}.foot{padding-top:0}.launch{padding-bottom:0;gap:10px}.lobby .big{height:48px}.playbuttons{margin-bottom:3px}.name{min-height:33px}.panel{gap:10px}}
+@media(orientation:landscape) and (max-height:560px){#shell{width:100%}.lobby{display:grid;grid-template-columns:minmax(240px,1fr) minmax(275px,1fr);grid-template-rows:auto auto 1fr auto;gap:5px 18px}.lobby header{grid-column:1;grid-row:1}.lobby .intro,.rank{grid-area:2/1}.islet,.opening{grid-area:3/1/5/2;height:100%;max-height:100%}.lobby .launch{grid-area:1/2/5/3;justify-self:center}.nest .speech{grid-area:1/2;justify-self:center}.nest .speech:before{display:none}.nest .actions{grid-area:2/2}.nest .playbuttons{grid-area:3/2}.nest .foot{grid-area:4/2}.nest .playbuttons .big{font-size:15px}.nest .playbuttons svg{display:none}.launch .big{min-height:40px;height:46px}.intro h1{font-size:28px}.hunt #meadow{margin-top:0}.hunt #combo{display:none}.mote{width:63px}}
+@media(prefers-reduced-motion:reduce){.mote.caught{opacity:0}}
+
+
+</style></head><body>
+<main id="shell"><div id="scene"></div><div id="shade"></div><div id="screen"></div><div id="layer"></div><div class="notice" role="status" aria-live="polite"></div></main>
+<script>
+const levels=[[".....", "..o..", "Ao*oB", "..o..", "....."], [".....", "..*oB", "..o..", "Aoo..", "....."], [".....", ".o*oB", ".o...", "Ao...", "....."], ["oooo.", ".ooo.", "ooooo", "A*.oB", "o..o."], [".A**.", "oo...", "oo...", "ooBoo", "..oo."], ["...o.", "ooooo", "*ooB.", "Aoo..", "o*o.."], ["oAooo", "ooo.o", "*..B.", "oooo.", "o*.oo"], ["ooooB", "Aoooo", "..ooo", "ooo..", "o.**."], ["ooA..", "o.*..", "ooooo", "ooo.o", "*o.Bo"], ["..o..", "oo*o.", "Ao.oo", "..*.o", "oo*Bo"], ["ooooB", "*.o..", "oA.*o", ".oo*o", ".o.oo"], ["o.**.", "ooAoo", "o.oo.", "o*.o.", "o.oBo"], ["o.o**", "oooB.", "A..oo", ".o..o", "oo*oo"], [".o*oo", "A...o", "o.o.o", "*.ooo", "oBo.*"]];
+// Bir Pati Kala · çizimler ve oyun parçaları
+const svg=(vb,body,c='')=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" class="'+c+'" aria-hidden="true">'+body+'</svg>';
+const put=(x,y,k,s,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+k+')">'+s+'</g>';
+const path=(d,c,s='',w=0)=>'<path d="'+d+'" fill="'+c+'"'+(s?' stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"':'')+'/>';
+const el=(x,y,rx,ry,c,o=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" fill-opacity="'+o+'"/>';
+const line=(d,c,w)=>path(d,'none',c,w);
+function grad(id,colors){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'}
+const ink='#302144';
+const heart=path('M0 24C-10 15 -31 4 -27 -12Q-21 -34 0 -17Q21 -34 27 -12C31 4 10 15 0 24Z','#ff5578','#702745',3)+line('M-19 -10Q-18 -16 -12 -16','#ffeaee',4);
+const sparkle=path('M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10','#fff5bb');
+const mail=path('M-31 -21Q-31 -25 -26 -25H26Q31 -25 31 -21V18Q31 23 26 23H-26Q-31 23 -31 18Z','#fff1cf',ink,3)+path('M-28 18L-4 -3H4L28 18','#ffc79e')+path('M-29 -22L-3 0Q0 3 3 0L29 -22','#fffcdf','#e49682',2.8)+put(0,2,.52,heart);
+function pad(n=0){
+ const x=n%2?-1:1;
+ return '<g transform="scale('+x+' 1)">'+el(0,9,49,28,'#192651',.38)+el(0,6,45,25,'#173e53')+
+ path('M-45 0C-44 -31 41 -32 45 -3L22 2L43 9C29 34 -46 32 -45 0Z',n%3?'#53d9b0':'#79e3b4','#173b54',2.7)+
+ path('M-43 2Q-19 28 42 9C28 32 -43 30 -43 2Z','#32a994')+line('M-34 -8Q-21 -19 2 -18M10 -17L13 -16','#c5f3bf',3)+line('M-5 4l-16 9M7 4l8 6','#38b599',2)+'</g>'
+}
+function lotus(){
+ let a=el(0,2,28,6,'#e087bb',.35);
+ for (let i of [-75,75,-44,44,0])a+=put(0,0,i==0?1:.91,path('M0 0Q-17 -10 0 -32Q17 -10 0 0','#ffb9ce','#8b476c',1.5)+path('M0 -1Q-7 -10 0 -21Q7 -10 0 -1','#ff81ab'),i);
+ return a+el(0,-3,7,4,'#ffdd8e')
+}
+function cat(n=0,joy=false,blink=false){
+ const fur=n?'#514976':'#fff1d4', light=n?'#706495':'#ffb565',shade=n?'#393357':'#f4be88',dark=n?'#241833':'#46283d',pink=n?'#f695ad':'#ff9e91', bib=n?'#eadff1':'#fff9e9', scarf=n?'#51e0d2':'#ff6484';
+ let s=line('M-22 67C-71 79 -79 46 -62 41',ink,18)+line('M-22 67C-71 79 -79 46 -62 41',light,12)+line('M-62 41Q-68 43 -68 49',bib,11)+
+ path('M-30 24C-40 42 -49 67 -32 74Q-6 80 28 75C46 72 36 38 28 25Z',fur,ink,4)+el(4,54,20,20,bib)+
+ path('M-26 38L-45 58L-28 56L-21 44','#df486a',ink,3)+path('M-31 28Q0 42 31 27L30 44Q-4 54 -31 43Z',scarf,ink,3)+el(4,47,6.5,7,ink)+el(4,47,4.5,5,'#ffda72')+
+ path('M-49 -7Q-52 -55 -42 -52Q-36 -54 -16 -35Q0 -39 19 -35Q37 -54 44 -52Q51 -53 48 -8C65 37 29 40 0 40C-35 40 -64 32 -49 -7Z',fur,ink,4.3)+
+ path('M-46 -14Q-48 -54 -41 -49Q-34 -47 -17 -33Q-35 -29 -46 -14M22 -33Q44 -54 44 -47Q49 -43 46 -15Q39 -29 22 -33',light)+
+ path('M-41 -23L-42 -41L-30 -31M31 -31L41 -41L42 -23',pink)+
+ path('M-23 -31Q-16 -11 -11 -17L-9 -27Q0 -1 6 -26Q15 -7 20 -33Q-1 -38 -23 -31',light)+
+ path('M-51 10Q-41 50 36 32Q13 41 -18 37Q-47 35 -51 10',shade)+
+ el(2,17,17,11,bib)+el(-34,13,8.5,5,pink,.95)+el(34,13,8.5,5,pink,.95);
+ for(let i of [-1,1]){
+  let x=21*i+2;
+  s+=joy||blink?line('M'+(x-6)+' 5q6 '+(joy?-11:5)+' 12 0',dark,4):el(x,2,5.6,8,dark)+el(x-1.5,-1.2,2.2,2.65,'#fff')+el(x+1.5,5,1,1,'#fff');
+  s+=line('M'+(i*44)+' 10l'+(i*14)+' -3M'+(i*44)+' 16l'+(i*12)+' 3',ink,2.6);
+  s+=put(i*19,70,1,path('M-12 3Q-12 -8 -1 -8Q11 -8 12 3Q11 9 -1 8Q-10 9 -12 3',bib,ink,3));
+ }
+ s+=path('M-2 11Q2 9 6 11Q2 17 -2 11',dark)+line('M-5 16Q-2 21 2 16Q6 21 9 16',dark,2.6);
+ return n?'<g transform="scale(-1 1)">'+s+'</g>':s
+}
+function pair(joy=true){
+ return put(-47,-13,.94,cat(0,joy),7)+put(48,-13,.94,cat(1,joy),-7)+put(0,-95,.94,heart)+put(-42,-98,.85,sparkle)+put(42,-90,.6,sparkle)
+}
+function landscape(){
+ let r=14165;const rand=()=>((r=r*16807%2147483647)/2147483647);
+ let s='<defs>'+grad('sky',['#282060','#68469d','#e67f9f','#ffb191'])+grad('lake',['#bd80ae','#5d65ad','#374a92','#24306a','#211d51'])+'</defs>'+
+ '<path fill="url(#sky)" d="M0 0H480V370H0Z"/><path fill="url(#lake)" d="M0 370H480V1000H0Z"/>';
+ for(let i=0;i<115;i++){
+  let x=rand()*480,y=rand()*337;
+  s+=i%9?el(x,y,rand()*1.8+.4,1.25,'#ffdee7',.7):put(x,y,.35+rand()*.55,sparkle)
+ }
+ s+=el(241,314,104,104,'#ffd0a0',.09)+el(241,314,83,83,'#ffd598',.2)+el(241,314,63,63,'#ffdf9b')+el(241,314,59,59,'#fff2c1');
+ for(let i=0;i<13;i++){
+  let x=rand()*480,y=175+rand()*174;
+  s+=el(x,y,rand()*65+14,rand()*3+1,'#ffd5bf',.35);
+ }
+ s+=path('M0 253Q57 250 99 291T212 357L305 345Q354 294 395 306Q457 264 480 270V371H0Z','#965e9b')+
+ path('M0 287Q71 292 115 327T268 361Q317 366 386 326T480 311V371H0Z','#584884')+
+ path('M0 339Q33 323 100 351T183 370H0ZM480 332Q426 331 384 352T283 370H480Z','#363568');
+ for(let j=0;j<2;j++){
+  for(let i=0;i<24;i++){
+   let n=rand()*135,h=(1-n/157)*(.35+rand()*.98);
+   s+=put(j?480-n:n,354+n*.13,h,path('M-4 0V-20H-19L-10 -35H-15L-6 -50H-10L0 -73L10 -50H6L15 -35H10L19 -20H4V0Z','#363568'))
+  }
+ }
+ for(let j=0;j<134;j++){
+  let y=373+rand()*616;
+  s+=el(rand()*480,y,rand()*21+3,rand()*1.8+.6,'#a6d1ff',.14+rand()*.22)
+ }
+ for(let j=0;j<42;j++)s+=el(240+(rand()-.5)*115,375+rand()*112,5+rand()*47,rand()*2+.8,'#ffe6b3',.32+rand()*.45);
+ for(let i=0;i<41;i++){
+  let x=rand()*480,y=rand()*600+371;
+  s+=el(x,y,7,7,'#ffbb6c',.13)+el(x,y,2,2,'#fff6be',.92)
+ }
+ for(let [x,y,k] of [[14,456,1],[453,559,.64],[5,756,.9],[468,846,1.2],[44,940,1.05],[407,960,.6],[97,979,.7]]){
+  s+=put(x,y,k,pad(1)+put(0,3,.87,lotus()))
+ }
+ return s
+}
+function cover(){
+ return el(240,518,207,12,'#9abbea',.22)+el(240,533,142,5,'#a7ecff',.38)+put(240,470,3.45,pad(1))+el(239,476,127,18,'#165477',.43)+put(240,402,1.22,pair())+put(104,503,1.39,lotus())+put(379,480,.93,lotus())+put(200,521,.54,mail,-9)
+}
+function tileArt(rows){
+ let s='';
+ rows.join('').split('').forEach((c,i)=>{
+  if(c!='.')s+=put(i%5*100+50,Math.floor(i/5)*100+65,.98,pad(i));
+  else if(i%4===0)s+=put(i%5*100+48,Math.floor(i/5)*100+62,.43,lotus())
+ });return s
+}
+const names=['İlk adım','Küçük viraj','Birimiz beklesin','Dolambaç','Çift pul','Yol ayrımı','Ay ışığı','Ada turu','Su sesleri','Üç zarf','Kayıp iskele','Son vapur','Bir pati kala','Buluşma'];
+const notes=[
+ ['Bir yaprak sana, bir yaprak bana. İlk randevuya ikimiz de tam vaktinde yetiştik.','Bazen iki adım yeter. Bu ilk mektup, o iki adımı atan sana.'],
+ ['Bugün sana çiçek alacaktım. Nilüferin üstünde sen vardın.','Yolunu kendin seçtiğin bir akşam olsun. Dönüşte sevdiğin şarkıyı iki kere dinle.'],
+ ['Beklerken sıkılmadım. Gölde kaç yıldız yüzüyor, onu saydım.','Durduğun yerde de bir şeyler değişiyor. Suyun üstündeki ayı gördün mü?'],
+ ['Kestirme yolu biliyordum. Seninle biraz daha yürümek istedim.','Kaybolmak için doğru yerdesin. Bu gölün her köşesinde bir hikâye var.'],
+ ['Bir zarfı ben yazdım. Öbüründe sadece pati izim var.','Bu iki zarftan birini sakla. Kendine ne zaman en son güzel bir şey söyledin?'],
+ ['Bir dahaki sefere yolu sen seç. Ben atıştırmalıkları taşırım.','Bugün küçük bir kararı sırf canın öyle istediği için ver.'],
+ ['Ayı ikiye böldük. Bir yarısı benim gölümde, diğeri senin gözünde.','Gökyüzünün en güzel hâlini en son nerede gördün?'],
+ ['Adayı üç kez döndük. İlk turdan beri elini bırakmak istemiyordum.','Bir tur daha atmak istersen gün batımı biraz bekleyebilir.'],
+ ['Dalgalar kıyıya vurdukça senin o komik kahkahan geliyor aklıma.','Bugün seni güldüren en küçük şeyi hatırla. Bunu yarın da hatırlamak ister misin?'],
+ ['İlk zarfı suya düşürdüm. İkincisini kedi yedi. Üçüncüye sığdı her şey. İyi ki varsın.','Üç şey dile. Birini bu hafta kendin için yap.'],
+ ['İskeleyi bulamadık. Ayakkabılarını çıkarıp suya ilk sen girdin.','Plan değişince de güzel bir gün geçirebildiğini hatırlatan bir anın var mı?'],
+ ['Son vapuru kaçırdık. Yarın yine aynı saatte kaçıralım mı?','Bir akşamı tamamen kendine ayırsan ilk ne yapardın?'],
+ ['Bunca yol geldik. Şimdi bir pati daha yaklaş. Sana bir sırrım var.','Son bir zarf kaldı. Buraya kadar hangi hamle seni en çok şaşırttı?'],
+ ['Bütün bu gölü sana tek bir şey söylemek için geçtim. Her seferinde yine seninle aynı yaprağı seçerdim.','Bu gölün iki kıyısından da sen yola çıktın. İki kediyi de eve sen getirdin. Bu mektup sana.']
+];
+const dirs=['yukarı','sağa','aşağı','sola','bekle'];
+function terrain(rows){
+ const flat=rows.join(''), mailCells=Array.from(flat,(c,i)=>c==='*'?i:-1).filter(i=>i>=0);
+ const jumps=Array.from(flat,(_,p)=>[-5,1,5,-1,0].map(d=>{
+   const q=p+d;
+   return flat[q] && flat[q]!=='.' && Math.abs(q%5-p%5)<=1?q:p
+ }));
+ return {mailCells,jumps,start:[flat.indexOf('A'),flat.indexOf('B'),mailCells.reduce((m,c)=>m|1<<c,0)]}
+}
+const maps=levels.map(terrain);
+function step(t,s,a,b){
+ const u=t.jumps[s[0]][a],v=t.jumps[s[1]][b],mask=s[2]&~((1<<u)|(1<<v));
+ return (u===s[0]&&v===s[1])||(u===v&&mask)?null:[u,v,mask];
+}
+const choices=[Array.from({length:4},(_,i)=>[i,(i+2)%4]),Array.from({length:25},(_,i)=>[Math.floor(i/5),i%5])];
+function hint(t,s,duo){
+ const queue=[[s,null,0]], seen=new Set([s.join('/')]);
+ for(let j=0;j<queue.length;j++){
+   const [at,first,distance]=queue[j];
+   for(const mv of choices[+duo]){
+    if(duo&&mv.some((x,i)=>x<4&&t.jumps[at[i]][x]===at[i]))continue;
+    const next=step(t,at,...mv);
+    if(!next)continue;
+    if(next[0]===next[1])return {move:first||mv,count:distance+1};
+    const key=next.join('/');
+    if(!seen.has(key)){seen.add(key);queue.push([next,first||mv,distance+1])}
+   }
+ }
+ return null
+}
+function letter(i,duo,custom){return i===13&&duo&&custom?custom:notes[i][duo?0:1]}
+
+// Bir Pati Kala • Nilüfer Yuva
+const tones=[['#ff92b4','#e75489','#ffd3d9','#fff3dd'],['#78ecda','#2dbaa9','#c9ffe8','#fffadc'],['#ffce68','#ed8752','#fff1b4','#fff8dc']];
+const flavor=['Çilek','Nane','Bal'],dreams=['Bulutlara zıplamak','Yıldızlara uçmak','Güneşte uyumak'],babies=['Pof','Fiyonk','Mırmır','Çiy','Pırpır','Fıstık','Ponçik','Işıl','Lokum'];
+const star5=path('M0 -26L8 -10L26 -7L13 6L16 24L0 15L-16 24L-13 6L-26 -7L-8 -10Z','#ffe37d','#733949',2.8)+line('M-5 -6L-2 -12','#fff7e7',3);
+const berry=path('M-20 -6C-18 -22 17 -23 20 -6C22 5 9 23 0 23C-9 23 -22 4 -20 -6','#ff6083',ink,3)+path('M0 -16Q-9 -27 -17 -22L-9 -16L-23 -11Q-12 -5 -2 -12Q10 -4 22 -11L8 -16L14 -23Q8 -24 0 -16','#74db94',ink,2.5)+el(-9,0,2,3,'#ffe590')+el(4,-3,2,3,'#ffe590')+el(1,9,2,3,'#ffe590');
+const bulb=el(0,-3,39,39,'#fff5a6',.19)+el(0,-3,32,32,'#ffe89a',.25)+path('M0 -33C-7 -26 -32 -13 -24 12Q-19 28 0 28Q23 27 25 9C29 -12 8 -22 0 -33Z','#ffb3cf',ink,2.4)+path('M-2 -27C-1 -9 -23 -11 -14 12Q0 35 14 12Q24 -6 -2 -27','#fff3b9')+put(0,5,.45,heart)+path('M0 29Q-25 34 -33 4Q-6 11 0 29Q6 11 33 4Q23 34 0 29','#72e2bc',ink,2.2)+put(29,-21,.86,sparkle)+put(-29,-10,.6,sparkle);
+const bug=el(0,4,36,35,'#ffed72',.16)+el(-15,-7,12,8,'#fff9da')+el(15,-7,12,8,'#fff9da')+el(0,6,16,18,ink)+el(0,7,13,14,'#ffd740')+el(0,10,10,9,'#ffffae')+el(0,-7,12,10,ink)+el(-5,-8,2,2,'#fff')+el(5,-8,2,2,'#fff')+line('M-5 -14L-10 -22M5 -14L10 -22',ink,3)+put(18,14,.65,sparkle);
+const cloud=path('M-24 13Q-37 -2 -19 -9Q-10 -34 10 -16Q30 -22 27 -4Q40 10 21 17H-19Z','#aa92eb',ink,3)+line('M-13 -4l7 5M13 -4L6 1M-4 10Q0 4 4 10',ink,3.2)+path('M0 21H11L3 28H8L-5 37L-2 29H-8Z','#ffcaff');
+const parcel=path('M-24 -4H24V23H-24ZM-27 -13H27V-2H-27Z','#ff849e',ink,3)+path('M-5 -12H5V23H-5Z','#ffeb9f')+path('M0 -12C-36 -11 -14 -39 0 -12C14 -39 36 -11 0 -12Z','#ffdf7c',ink,2.8);
+const ribbon=path('M-2 -4Q-33 -22 -23 8Q-21 19 -2 5L16 13Q27 17 24 -10Q24 -20 3 -4Z','#fc72a0',ink,3)+el(0,1,6,7,ink)+el(0,1,4,5,'#ffe085');
+const cake=path('M-39 -5H39V25Q0 36 -39 25Z','#ff9eb0',ink,3)+path('M-39 10H39V17H-39Z','#ffe09d')+path('M-40 -9Q0 -22 40 -9V2Q34 12 27 1Q18 15 7 1Q0 18 -11 0Q-20 11 -28 1Q-38 12 -40 1Z','#fff3d7',ink,3)+path('M-4 -34H4V-9H-4Z','#89e4d1',ink,2);
+const flame=path('M0 -57C-2 -49 -15 -42 -2 -36Q13 -36 0 -57Z','#ffd471','#a75446',2);
+function baby(type=0,rank=0,hat=0,happy=false){
+ let [f,g,a,b]=tones[Math.floor(type/3)],form=type%3;
+ const rim='#392245';
+ let z='';
+ for(let k of [-1,1]){
+  let one='';
+  if(rank>0)one+=path('M30 2C53 -21 85 -27 84 -10Q83 1 71 8Q83 21 64 21Q65 38 38 32L22 20',rank===1?b:a,rim,3)+line('M66 3Q55 6 50 14',g,3);
+  if(form===0)one+=path('M13 -21C8 -51 20 -94 39 -85C59 -75 37 -31 31 -25Z',f,rim,3.8)+path('M22 -32Q26 -82 37 -76Q45 -69 28 -31',a);
+  if(form===1)one+=path('M14 -26Q35 -65 71 -55Q68 -42 54 -38Q73 -34 52 -20Q62 -11 41 -7L19 -10Z',a,rim,4)+line('M32 -33L55 -46M38 -24L50 -29',g,3);
+  if(form===2)one+=path('M6 -31Q37 -76 46 -59Q52 -49 46 -12Z',f,rim,3.8)+path('M21 -31Q41 -62 41 -47L38 -22',a);
+  z+='<g transform="scale('+k+' 1)">'+one+'</g>'
+ }
+ z+=path('M-52 -4C-50 -56 50 -56 52 -4Q75 64 0 64Q-75 64 -52 -4Z',f,rim,4)+path('M-51 27Q0 51 52 24Q47 62 0 62Q-43 62 -51 27Z',g)+el(0,10,45,38,b)+el(0,34,34,21,b);
+ z+=path('M-21 -31Q-7 -35 0 -28Q13 -35 21 -30Q8 -25 1 -15Q-4 -24 -21 -31',a);
+ for(let k of [-1,1]){
+  let o=el(32,17,8,5,'#ff99a2',.83)+el(31,15.5,2,1,'#ffdad0');
+  o+=happy?line('M13 8Q20 -5 27 8',rim,4):el(21,5,7.5,10,rim)+el(21,9,4.5,3,'#825479')+el(18,1,3,3,'#fff')+el(24,7,1.6,1.6,'#fff');
+  o+=put(22,58,1,path('M-13 2Q-12 -11 -1 -10Q10 -10 13 3Q9 10 -2 9Q-13 10 -13 2',a,rim,3.3));
+  o+=put(34,39,.85,path('M-8 -8Q-23 -1 -6 12Q6 19 9 9Q11 2 5 -7',f,rim,3.6),happy?52:20);
+  z+='<g transform="scale('+k+' 1)">'+o+'</g>'
+ }
+ z+=happy?path('M-8 17Q0 19 8 17Q6 34 0 32Q-6 32 -8 17','#fa778b',rim,2.4):line('M-7 17Q-4 23 0 18Q4 23 7 17',rim,2.8);
+ z+=put(0,43,.36,rank===2?star5:heart);
+ if(rank===2)z+=put(0,-53,1,el(0,0,27,6,'#ffe290')+el(0,0,21,3,'#fffacc')+put(24,-5,.66,sparkle));
+ if(hat===1)z+=put(34,-30,.98,ribbon,26);
+ else if(hat===2)z+=put(-31,-28,.82,lotus(),-25);
+ else if(hat===3)z+=put(0,-34,1,path('M-17 0L-24 -24L-8 -15L0 -33L9 -15L23 -24L17 0Z','#ffcf64',rim,3)+put(0,-9,.23,heart));
+ else if(hat===4)z+=put(0,-26,1,path('M-39 -5C-33 -53 37 -52 39 -5L45 -1Q-4 11 -45 0Z','#f55875',rim,3)+el(-15,-20,6,5,b)+el(17,-12,8,6,b)+el(6,-30,4,3,b));
+ return z
+}
+function playroom(type=-1,rank=0,hat=0,theme=0,joy=false){
+ let z=el(240,284,203,16,'#99d4ff',.32)+put(240,242,3.73,pad(1))+el(240,242,121,17,'#19666a',.4);
+ if(theme===1)for(let k of [0,1])z+=put(k?385:95,221,1.1,line('M0 8V-105','#683d52',6)+put(0,-106,.85,star5)+line('M0 -104V-65','#523353',2)+el(0,-47,25,25,'#ffeab9',.27)+el(0,-48,14,19,'#ff805e')+el(0,-48,8,16,'#ffc764'));
+ if(theme===2)for(let j=0;j<8;j++)z+=put(j*39+103,160-26*Math.sin(j/7*Math.PI),.76,lotus(),j*3-15);
+ if(theme===3)z+=line('M101 126Q237 -31 379 126','#ff92ae',12)+line('M101 136Q237 -21 379 136','#ffdf84',10)+line('M101 146Q237 -11 379 146','#90ead8',10);
+ if(type<0)z+=put(136,165,1.16,cat(0),6)+put(342,165,1.16,cat(1),-6)+put(240,164,2.3,bulb)+put(240,60,.99,sparkle);
+ else z+=put(113,196,.75,cat(0,true),-7)+put(369,196,.75,cat(1,true),7)+
+ '<g class="breathing">'+put(240,149,1.42+rank*.12,baby(type,rank,hat,joy))+'</g>';
+ z+=put(119,260,1.28,lotus())+put(369,272,.94,lotus())+put(264,298,.64,mail,-13)+put(56,153,1,sparkle)+put(415,122,.83,sparkle);
+ return z
+}
+function pic(s,c=''){return svg('-39 -39 78 78',s,c)}
+function petpic(type,r=0,h=0,happy=false){return svg('-94 -93 188 172',baby(type,r,h,happy),'baby')}
+
+const postcards=[
+ ['Yarın bütün şehir bize kalsa ilk durağımız neresi?','Lunapark','Sahilde bir bank','Boş bir sinema'],
+ ['Bir günlüğüne dükkân açsak tabelada ne yazardı?','Gece Pastanesi','Patili Çiçekçi','Kayıp Kitaplar'],
+ ['Birlikte bir ses kaydını saklayabilsek hangisi olsun?','İlk kahkaha','Yağmur sesi','Yanlış söylenen şarkı'],
+ ['Göle bir şey ekliyoruz. Ne olsun?','Küçük bir iskele','Yıldız kayığı','Pembe bir salıncak'],
+ ['Saat 02.00 ve mutfaktayız. Ne yapıyoruz?','Kaşarlı tost','Krep kulesi','Tencereden makarna'],
+ ['Yarın bir yetenekle uyansak?','Kedi dili','Işınlanma','Rüyaları kaydetmek'],
+ ['Yeni bir gelenek başlatalım. Hangisi?','Pazar yürüyüşü','Aylık mektup','Gece pikniği'],
+ ['Birlikte bir filmde olsak türü ne olurdu?','Romantik komedi','Uzay macerası','Dedektiflik'],
+ ['Bir tren bileti çıktı. Nereye gidiyoruz?','Karlı bir dağa','Deniz kıyısına','Işıl ışıl bir şehre'],
+ ['Bir bulut kiraladık. Önce ne yapalım?','Uyuyalım','Dünyayı gezelim','Gün batımını izleyelim'],
+ ['Evin gizli kapısı nereye açılsın?','Sonsuz kütüphane','Sıcak bir sera','Özel sinema'],
+ ['Bir sürpriz paket geldi. İçinde ne olsun?','El yazısı bir not','Komik bir çorap','İki konser bileti'],
+ ['Birlikte en çok neye gülerdik?','Eski fotoğraflara','Başarısız tarife','Kedi taklidine'],
+ ['Bir gün telefonsuz kalsak?','Masa oyunu','Piknik','Seramik boyama'],
+ ['Bal ve Gece bize bir hediye getirdi. Hangisi?','Bir yıldız','Deniz kabuğu','Minik bir taç'],
+ ['Bir ağaç evimiz olsa ilk ne asardık?','Hamak','Fotoğraf ipi','Fenerler'],
+ ['Gece yolculuğunda ne dinleyelim?','Eski pop','Akustik gitar','Kendi konserimizi'],
+ ['Bir mevsimde kalabilsek hangisi?','Çiçekli ilkbahar','Uzun yaz akşamı','Yağmurlu sonbahar'],
+ ['Buzdolabında son bir dilim pasta var. Ne yapalım?','İki çatal alalım','Yenisini yapalım','Taş kâğıt makas'],
+ ['Bugünü bir kartpostala çizsek ne olurdu?','İki fincan','Bir sokak lambası','Gülen bir ay'],
+ ['Bize bir kostüm seç.','İki korsan','Astronot ikilisi','Dev bir kedi'],
+ ['Bir adaya sadece birini götürebiliriz.','Battaniye','Fotoğraf makinesi','Radyo'],
+ ['Sürpriz bir tatil sabahı nasıl başlamalı?','Uzun kahvaltı','Güneşi karşılama','Öğlene kadar uyku'],
+ ['Bir şişeye ne koyup göle bırakırdık?','Bir dilek','Bir hazine haritası','Bir şaka'],
+ ['Şehirde kaybolduk. Ne yapalım?','En güzel sokağa sap','Kediyi takip et','İlk kafeye otur'],
+ ['Birlikte yeni bir şey öğrenelim.','Dans','İtalyanca','Sushi yapmak'],
+ ['Gizli bahçemize ne ekelim?','Çilek','Ayçiçeği','Renkli laleler'],
+ ['Bir günlüğüne zamanda yolculuk nereye?','İlk tanıştığımız gün','On yıl sonrası','Dinozorlar çağı'],
+ ['Günün sürprizini seç.','Sesli mesaj','Kapıda çiçek','Gizli bir çizim'],
+ ['Piknikte yağmur başladı. Plan ne?','Islanarak dans','Evde çadır','Bir kafede çay'],
+ ['Birlikte bir oyun yapsak başrolde kim olsun?','Konuşan kedi','Minik ejderha','Uçan bir mantar']
+];
+const toys=[['Sade',0],['Fiyonk',4],['Nilüfer',11],['Taç',32],['Mantar',55]];
+const places=[['Göl',0],['Fener',7],['Bahçe',22],['Gökkuşağı',44]];
+const days=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+function stamp(d=new Date()){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)-20454}
+function denNew(color,role=0,id=Math.floor(Math.random()*1073741823)+1){
+ return {color,id,dream:-1,role,points:[0,0],nick:'',hat:0,garden:0,day:stamp(),votes:[0,0],daily:{},book:{},high:0,treat:'',visits:1}
+}
+function typeOf(u){return u.color*3+u.dream}
+function xp(u){return u.points[0]+u.points[1]}
+function stage(u){return xp(u)>=32?2:xp(u)>=10?1:0}
+function dayCheck(u,day=stamp()){
+ if(u&&day>u.day){u.day=day;u.votes=[0,0];u.daily={};u.visits++;return true}
+ return false
+}
+function add(u,amount){
+ let old=u.points[u.role];u.points[u.role]=Math.min(16383,old+amount);return u.points[u.role]-old
+}
+function daily(u,key,amount){dayCheck(u);if(u.daily[key])return 0;u.daily[key]=true;return add(u,amount)}
+function archive(u){
+ if(u.votes[0]&&u.votes[1])u.book[u.day]=u.votes.slice()
+}
+function vote(u,n,who=u.role){
+ dayCheck(u);
+ if(![1,2,3].includes(n)||u.votes[who])return 0;
+ u.votes[who]=n;archive(u);
+ return who===u.role?daily(u,'pick',2):0
+}
+function awardRun(u,score){
+ dayCheck(u);
+ u.high=Math.max(u.high,score);
+ let n=Math.min(6,Math.floor(score/3),6-(u.daily.bugs||0));
+ u.daily.bugs=(u.daily.bugs||0)+n;
+ return add(u,n)
+}
+// 18 symbols + two typo checks. This is a voluntary offline exchange, not authentication.
+const alphabet='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+function checksum(s){let h=41;for(const c of s)h=(h*31+alphabet.indexOf(c)+1)%1021;return alphabet[h>>5]+alphabet[h%32]}
+function encode(u){
+ let str='';
+ function write(n,len){
+  if(n<0||n>=32**len||!Number.isInteger(n))throw Error('Kod alanı');
+  for(let i=len-1;i>=0;i--)str+=alphabet[Math.floor(n/(32**i))%32]
+ }
+ write(u.id,6);write(u.color*4+u.dream+1+u.role*12,1);write(u.points[0],3);write(u.points[1],3);
+ write(u.day,4);write(u.votes[0]*4+u.votes[1],1);
+ return (str+checksum(str)).match(/.{5}/g).join('-')
+}
+function decode(value){
+ const code=value.toUpperCase().replace(/[-\s]/g,'');
+ if(code.length!==20||[...code].some(c=>!alphabet.includes(c))||checksum(code.slice(0,18))!==code.slice(18))return null;
+ let p=0;
+ function take(len){let x=0;while(len--)x=x*32+alphabet.indexOf(code[p++]);return x}
+ const id=take(6),kind=take(1),a=take(3),b=take(3),d=take(4),v=take(1);
+ if(!id||kind>23||a>16383||b>16383||v>15||d>stamp()+1)return null;
+ return {id,color:Math.floor(kind%12/4),dream:kind%4-1,role:Math.floor(kind/12),points:[a,b],day:d,votes:[v>>2,v%4]}
+}
+function receive(local,code){
+ const other=decode(code);
+ if(!other)return {error:'Kod okunamadı. 20 işareti ve tarih ayarını kontrol et.'};
+ if(!local&&other.role===1)return {error:'Yeni bir katılım için ilk oyuncunun kodu gerekiyor.'};
+ if(local&&(local.id!==other.id||local.color!==other.color))return {error:'Bu kod başka bir yuvaya ait. Mevcut yuvan korundu.'};
+ const u=local||denNew(other.color,1,other.id);
+ if(other.role===u.role)return {error:'Bu senin tarafının kodu. Diğer oyuncunun kodunu gir.'};
+ if(u.dream!==-1&&other.dream!==-1&&u.dream!==other.dream)return {error:'Yavru seçimleri farklı. Eşleşme yapılmadı.'};
+ dayCheck(u);
+ if(u.dream<0)u.dream=other.dream;
+ u.points[other.role]=Math.max(u.points[other.role],other.points[other.role]);
+ if(u.day===other.day&&other.votes[other.role]){
+  u.votes[other.role]=other.votes[other.role];archive(u)
+ }
+ return {den:u}
+}
+function escapeTxt(a){return String(a).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function petName(u){return escapeTxt(u.nick||babies[typeOf(u)])}
+function catcherScore(state,storm){
+ if(storm){state.combo=0;state.score=Math.max(0,state.score-2)}
+ else{state.combo++;state.score+=state.combo%4?1:3}
+ return state.score
+}
+
+const $=id=>document.getElementById(id), screenEl=$('screen'),layer=$('layer'),shell=$('shell');
+const icons={
+ close:'M6 6l12 12M6 18L18 6', sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14', mute:'M3 9h4l5-5v16l-5-5H3zM16 10l5 5M21 10l-5 5',
+ info:'M12 11v6M12 7v.3M12 2a10 10 0 1 0 .01 0',
+ undo:'M3 10h11a7 7 0 0 1 7 7v2M3 10l5-5M3 10l5 5',
+ reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',hint:'M9 21h6M10 17h4c0-4 5-5 5-9a7 6 0 0 0-14 0c0 4 5 5 5 9z',
+ levels:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',home:'M3 11l9-8 9 8v10h-6v-7H9v7H3z',
+ pause:'M9 7v10M15 7v10',lock:'M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3M12 15v2',
+ solo:'M12 4a4 4 0 1 0 .01 0M4 21v-2q1-5 8-5t8 5v2Z',duo:'M9 4a4 4 0 1 0 .01 0M2 21v-2q1-5 7-5t7 5v2ZM16 4a4 4 0 0 1 0 8M18 15q4 1 4 6'
+};
+const icon=(k)=>k==='mail'?svg('-35 -35 70 70',mail):svg('0 0 24 24',line(icons[k],'currentColor',2.25));
+const B=(a,t,c='',label='',dis=false)=>'<button type="button" class="'+c+'" data-do="'+a+'" '+(label?'aria-label="'+label+'" title="'+label+'" ':'')+(dis?'disabled':'')+'>'+t+'</button>';
+const ib=(a,k,l)=>B(a,icon(k),'icon',l);
+const key='bpk-v1';let data={records:[{},{}],note:'',sound:true},stored=true;
+try{const v=JSON.parse(localStorage.getItem(key));if(v?.records?.length===2&&typeof v.note==='string')data=v}catch(e){stored=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(data));stored=true}catch(e){stored=false}}
+let duo=false,idx=0,t,s,log=[],picks=[null,null],busy=false,won=false,winTimer=0,noticeTimer,goal,modal='',audio;
+function ding(notes=[440],length=.13){
+ if(!data.sound)return;
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+  notes.forEach((f,i)=>{
+   const a=audio.currentTime+i*.095,o=audio.createOscillator(),v=audio.createGain();
+   o.type='sine';o.frequency.value=f;
+   v.gain.setValueAtTime(.0001,a);v.gain.exponentialRampToValueAtTime(.1,a+.013);v.gain.exponentialRampToValueAtTime(.0001,a+length);
+   o.connect(v).connect(audio.destination);o.start(a);o.stop(a+length+.01)
+  })
+ }catch(e){}
+}
+function toast(str){let e=document.querySelector('.notice');e.textContent=str;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>e.textContent='',2300)}
+function pop(type,content){modal=type;layer.innerHTML='<section class="panel" role="dialog" aria-modal="true" aria-labelledby="paneltitle">'+content+'</section>';screenEl.inert=true;layer.querySelector('button')?.focus({preventScroll:true})}
+function shut(){modal='';layer.innerHTML='';screenEl.inert=false}
+function bar(str){return '<div class="topbar"><h2 id="paneltitle">'+str+'</h2>'+ib('close','close','Kapat')+'</div>'}
+const record=()=>data.records[+duo];
+const nextIndex=()=>{let i=levels.findIndex((_,i)=>!record()[i]);return i<0?0:i};
+const playing=()=>shell.classList.contains('playing');
+$('scene').innerHTML=svg('0 0 480 1000',landscape()).replace('<svg ','<svg preserveAspectRatio="none" ')+Array.from({length:15},(_,i)=>'<div class="fly" style="left:'+((i*37+7)%100)+'%;top:'+((i*19+3)%93)+'%;animation-delay:-'+(i%7)/2+'s"></div>').join('');
+function how(){
+ pop('how',bar('Nasıl oynanır?')+'<div class="details"><p><b>Amaç</b><br>Bütün zarfları alın ve aynı hamlenin sonunda aynı yaprağa inin. Suya doğru giden kedi yerinde kalır.</p><p><b>Tek başına</b><br>Bal’ı yön tuşlarıyla ya da gölde kaydırarak hareket ettir. Gece tam tersine gider. Klavyede yön tuşlarını kullanabilirsin.</p><p><b>İki kişi, tek ekran</b><br>Bal soldaki, Gece sağdaki tuşları kullanır. İkiniz de seçince kediler birlikte atlar. Ortadaki tuş bekletir. Klavyede Bal için WASD ve Q, Gece için yönler ve Enter.</p><p><b>İpucu</b><br>Hedef en kısa yoldur. Hamle sınırı yok. Geri alabilir veya sıradaki hamleyi görebilirsin.</p></div>'+B('close','Tamam','big butter')+B('privacy','Kayıt ve gizlilik','low'))
+}
+function privacy(){
+ pop('privacy',bar('Kayıt ve gizlilik')+'<p>Bir Pati Kala hesap açtırmaz. Yavru, ad, ilerleme, ses, kart cevapları ve isteğe bağlı notlar bu cihazda tutulur. Yuva kodunu gönderirsen karşı taraf seçimleri, yavruyu, bugünün cevabını, kalpleri ve yuva numarasını alır. Kod şifreli değildir. Oyun bunları bir sunucuya göndermez. Reklam ve analiz aracı yoktur.</p><p>Not şifreli değildir. Bu cihazı kullananlar notu düzenleme ekranından okuyabilir. Hassas bilgi yazma. Notu silmek için alanı boşaltıp kaydet. Tüm kayıtları cihazın uygulama veya site verilerinden silebilirsin.</p>'+B('how','Nasıl oynanır?','low'))
+}
+function edit(){
+ pop('note',bar('Son zarfa bir not')+'<p>İki kişilik oyunda 14. bölümü bitirdiğinizde bu cihazda senin notun açılır. Boş bırakırsan oyunun notu görünür.</p><textarea id="memo" maxlength="240" placeholder="Seninle ilk kez… " aria-label="Final mesajı"></textarea><small>Bu notu aynı cihazı kullananlar görebilir. '+(stored?'':'Kalıcı kayıt kapalı. ')+'<span id="counter"></span></small>'+B('save','Notu kaydet','big'));
+ const f=$('memo');f.value=data.note;f.oninput=()=>$('counter').textContent=f.value.length+' / 240';f.oninput()
+}
+function chapters(){
+ let n=Object.keys(record()).length;
+ pop('chapters',bar('Bölümler')+'<div class="winact">'+B('list0','Tek kişi',!duo?'big butter':'low')+B('list1','İki kişi',duo?'big butter':'low')+'</div><small>'+n+' / 14 mektup açıldı</small><div class="levels">'+levels.map((_,i)=>{
+ const done=!!record()[i],lock=!done&&i>0&&!record()[i-1];
+ return B('level'+i,(i+1)+(done?icon('mail'):lock?icon('lock'):'<small>Oyna</small>'),'lvl '+(done?'done':lock?'':'active'),(i+1)+'. bölüm '+names[i],lock)
+ }).join('')+'</div><small>Yeşil bölüme dokunarak mektubu tekrar oku veya rekorunu yen.</small>')
+}
+function opened(i){
+ pop('read',bar(names[i])+'<div class="note" id="noteText"></div><small>En iyi skorun '+record()[i]+' hamle</small>'+B('play'+i,'Tekrar oyna','big butter')+B('levels','Tüm bölümler','low'));
+ $('noteText').textContent=letter(i,duo,data.note)
+}
+function cross(n){
+ const keys=['yukarı','sağ','aşağı','sol','bekle'];
+ return '<div class="padwrap">'+(duo?'<small>'+(n?'Gece':'Bal')+'</small>':'')+'<div class="cross">'+keys.slice(0,duo?5:4).map((d,i)=>B('d'+n+i,i===4?icon('pause'):svg('0 0 30 30',put(15,15,1,path('M-11 2L0 -10L11 2L7 6L3 2V10H-3V2L-7 6Z','currentColor'),i*90)),'dir',(n?'Gece ':'Bal ')+d)).join('')+(duo?'':'<div class="center">'+svg('-60 -60 120 120',cat(0))+'</div>')+'</div></div>'
+}
+function start(i){
+ clearTimeout(winTimer);shut();toast('');idx=i;t=i===14?currTrip():maps[i];s=t.start;log=[];picks=[null,null];busy=false;won=false;goal=hint(t,s,duo).count;shell.classList.add('playing');
+ screenEl.innerHTML='<header>'+ib('back','home','Ana menü')+'<div class="levelhead"><small>'+(idx===14?'GÜNÜN ADASI':'BÖLÜM '+(idx+1)+' / 14')+'</small><strong>'+(idx===14?babies[tripDay%9]:names[idx])+'</strong></div>'+ib('how','info','Nasıl oynanır?')+'</header><div class="stats" id="stats"></div>'+
+ '<div class="field" id="field"><div id="pond" role="img">'+svg('0 0 500 500',tileArt(idx===14?tripMap:levels[idx]))+'<div id="c0" class="piece kitty">'+svg('-81 -65 162 162',cat(0))+'</div><div id="c1" class="piece kitty">'+svg('-81 -65 162 162',cat(1))+'</div></div></div>'+
+ '<div class="help" aria-live="polite" id="help"></div><div class="controls">'+cross(0)+(duo?cross(1):'')+'</div><div class="tools">'+B('undo',icon('undo')+'Geri al')+B('restart',icon('reset')+'Baştan')+B('hint',icon('hint')+'İpucu')+'</div>';
+ let down=null;const g=$('field');
+ g.onpointerdown=e=>{if(duo||!e.isPrimary)return;down=[e.clientX,e.clientY];g.setPointerCapture?.(e.pointerId)};
+ g.onpointercancel=()=>down=null;
+ g.onpointerup=e=>{if(!down||duo||!e.isPrimary)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;if(Math.max(Math.abs(dx),Math.abs(dy))>16)choose(0,Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))};
+ draw()
+}
+function pos(e,n){e.style.left=(n%5)*20+'%';e.style.top=Math.floor(n/5)*20+'%'}
+function explain(msg='',special=false){
+ const a=$('help');a.classList.toggle('hinted',special);
+ a.textContent=msg||(duo?(picks[0]!==null?'Gece, sıran sende.':picks[1]!==null?'Bal, sıran sende.':idx===0?'Bal sağa, Gece sola. İkiniz de yön seçin.':'Birer yön seçin. Ortadaki tuş bekletir.'):(idx===0?'Bal’ı sağa kaydır. Gece ters yöne gider.':idx<3?'Önünde yaprak yoksa o kedi bekler.':'Bal’ı yönlendir. Gece ters yöne gider.'));
+}
+function draw(prev){
+ let pond=$('pond'),left=t.mailCells.filter(m=>s[2]&(1<<m));
+ for(let m of t.mailCells){
+  const id='m'+m;
+  if(!left.includes(m)){$(id)?.remove();continue}
+  if(!$(id)){let p=document.createElement('div');p.id=id;p.className='piece letter';p.innerHTML=svg('-65 -45 130 130',mail);pos(p,m);pond.append(p)}
+ }
+ for(let i=0;i<2;i++){
+  const e=$('c'+i);pos(e,s[i]);
+  if(prev&&prev[i]!==s[i]){const a=e.firstElementChild;a.classList.remove('move');void a.getBoundingClientRect();a.classList.add('move')}
+ }
+ const place=n=>(Math.floor(n/5)+1)+'. satır '+(n%5+1)+'. sütun';
+ pond.setAttribute('aria-label','Bal '+place(s[0])+', Gece '+place(s[1])+'. Zarflar '+left.map(place).join(', '));
+ $('stats').innerHTML='<span>'+icon('mail')+(t.mailCells.length-left.length)+'/'+t.mailCells.length+'</span><span>Hamle <b>'+log.length+'</b></span><span>Hedef <b>'+goal+'</b></span>';
+ highlight();explain();if(!left.length&&s[0]!==s[1])explain('Zarflar tamam! Şimdi aynı yaprağa inin.',true);else if(!log.length&&idx>0)explain(duo?'Tüm zarfları alıp aynı yaprağa inin. Ortadaki tuş bekletir.':'Zarfları topla. Önünde yaprak yoksa o kedi bekler.')
+}
+function highlight(){
+ for(const e of document.querySelectorAll('.dir'))e.classList.toggle('picked',picks[Number(e.dataset.do[1])]===Number(e.dataset.do[2]));
+ document.querySelector('[data-do="undo"]').disabled=!log.length&&!picks.some(p=>p!==null)
+}
+function choose(n,d){
+ if(busy||won||modal||!playing()||(!duo&&(n||d===4)))return;
+ if(duo){
+  if(d!==4&&t.jumps[s[n]][d]===s[n]){explain('O yönde yaprak yok. Beklemek için ortadaki tuşa bas.',true);return}
+  picks[n]=d;highlight();if(picks.includes(null)){ding([n?587:494]);explain();return}
+ }else picks=[d,(d+2)%4];
+ const next=step(t,s,...picks),wouldMeet=t.jumps[s[0]][picks[0]]===t.jumps[s[1]][picks[1]];
+ picks=[null,null];highlight();
+ if(!next){ding([233]);explain(wouldMeet?'Önce kalan zarfları toplayın.':'İki kedi de bekledi. Başka bir yön dene.',true);return}
+ let prev=s;log.push(s);s=next;draw(prev);busy=true;
+ if(s[0]===s[1]){
+  won=true;if(idx===14)dailyScore();else{awardPuzzle();record()[idx]=Math.min(log.length,record()[idx]||Infinity);save()}
+  ding([523,659,784,1046,1318],.4);explain('Buluştular!',true);
+  winTimer=setTimeout(()=>{
+   $('c0').hidden=true;$('c1').hidden=true;const e=document.createElement('div');e.className='piece meet';e.innerHTML=svg('-110 -121 220 220',pair());pos(e,s[0]);$('pond').append(e);
+   winTimer=setTimeout(()=>{busy=false;if(duo&&idx===0&&data.birthday)candle(false,true);else victory()},650)
+  },220)
+ }else{ding(prev[2]!==s[2]?[660,988]:[log.length%2?440:523],.17);winTimer=setTimeout(()=>{busy=false},210)}
+}
+function victory(){
+ if(idx===14)return tripWon();const last=idx===13;
+ pop('win',svg('-134 -126 268 196',pair(),'winpic')+(earned?'<strong class="pill">+'+earned+' kalp'+(reached?reached===1?' · Kanatlar açıldı!':' · Işık halkası açıldı!':'')+'</strong>':'')+'<small class="pill">'+(idx+1)+' / 14 · '+log.length+' hamle'+(goal===log.length?' · Kusursuz!':' · En iyi '+record()[idx])+'</small><h2 id="paneltitle">'+(last?'Son mektup':duo?'Buluştunuz!':'Buluştular!')+'</h2><div class="note" id="noteText"></div>'+(stored?'':'<small>Kayıt kapalı. İlerleme yalnızca bu oturumda kalır.</small>')+B(last?'home':'next',last?'Ana menü':'Sıradaki bölüm','big')+'<div class="winact">'+B('restart','Tekrar oyna','low')+B('levels','Bölümler','low')+'</div>'+(last?'':sub('home','Yuvaya dön')));
+ $('noteText').textContent=letter(idx,duo,data.note)
+}
+function cmd(a){
+ if(busy)return;
+ if(houseCmd(a))return;
+ if(/^d[01][0-4]$/.test(a))return choose(+a[1],+a[2]);
+ if(/^level\d+$/.test(a)){let i=+a.slice(5);return record()[i]?opened(i):start(i)}
+ if(/^play\d+$/.test(a))return start(+a.slice(4));
+ switch(a){
+  case 'sound':data.sound=!data.sound;save();home();if(data.sound)ding([523,659]);return;
+  case 'solo':case 'duo':duo=a==='duo';ding([440,659]);return start(nextIndex());
+  case 'back':if(log.length)return pop('leave',bar('Ana menüye dön?')+'<p>Bu bölümdeki hamleler silinir. Açtığın mektuplar sende kalır.</p>'+B('close','Oyuna dön','big butter')+B('home','Ana menü','low'));return home();
+  case 'close':if(won)return home();return shut();
+  case 'home':return home();
+  case 'levels':return chapters();
+  case 'list0':case 'list1':duo=a==='list1';return chapters();
+  case 'how':return how();
+  case 'privacy':return privacy();
+  case 'note':return edit();
+  case 'save':data.note=$('memo').value.trim().slice(0,240);save();home();return toast(stored?(data.note?'Notun iki kişilik finalde.':'Oyunun notu geri geldi.'):'Not sadece bu oturumda kalacak.');
+  case 'restart':return start(idx);
+  case 'next':return start(idx+1);
+  case 'undo':if(picks.some(x=>x!==null)){picks=[null,null];highlight();explain();return}if(log.length){let prev=s;s=log.pop();draw(prev);ding([349])}return;
+  case 'hint':picks=[null,null];highlight();const h=hint(t,s,duo);if(!h)return explain('Bu konumdan çıkış yok. Geri al ya da baştan dene.',true);
+   return explain('Bal '+dirs[h.move[0]]+(duo?'  ·  Gece '+dirs[h.move[1]]:'')+'\n'+h.count+' hamlede buluşma mümkün.',true);
+ }
+}
+// Each touch pointer submits its own direction even during a simultaneous tap.
+let touchAt=0;
+shell.addEventListener('pointerdown',e=>{
+ const btn=e.target.closest('.dir,.mote');
+ if(btn && e.pointerType==='touch'){
+   e.preventDefault();touchAt=Date.now();cmd(btn.dataset.do)
+ }
+});
+shell.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-do]');if(!btn||btn.disabled)return;
+ if((btn.classList.contains('dir')||btn.classList.contains('mote'))&&e.detail!==0&&(e.pointerType==='touch'||Date.now()-touchAt<550))return;
+ cmd(btn.dataset.do)
+});
+function goBack(){if(busy)return true;if(run){if(run.paused)resumeRun();else pauseHunt();return true}if(modal){cmd('close');return true}if(playing()){cmd('back');return true}return false}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){goBack();return}
+ if(modal||!playing()||e.altKey||e.ctrlKey||e.metaKey)return;
+ const k=e.key.toLowerCase(),ar=['arrowup','arrowright','arrowdown','arrowleft','enter'].indexOf(k),w=['w','d','s','a','q'].indexOf(k);
+ if(ar!==-1&&(duo||ar<4)){e.preventDefault();choose(+duo,ar)}else if(w!==-1)choose(0,w)
+});
+let den=data.den||null,wantsTwo=false,run=null,frame=0,delight=0,earned=0,reached=0;
+const act=(action,picture,label)=>B(action,pic(picture)+'<span>'+label+'</span>','mini');
+const big=(action,text,p='')=>B(action,(p?pic(p):'')+text,'big');
+const sub=(action,text)=>B(action,text,'low');
+const title=t=>'<h2 id="paneltitle">'+t+'</h2>';
+const face=(u,joy=false)=>petpic(typeOf(u),stage(u),u.hat,joy);
+const questionOf=u=>postcards[u.day%postcards.length];
+const roomDone=()=>den&&den.dream>=0;
+const rewardTitle=n=>n?'+'+n+' kalp':'Bugünkü ödülünü aldın';
+function retain(){data.den=den;save()}
+function hardResetUI(){
+ clearTimeout(winTimer);clearTimeout(delight);if(frame)cancelAnimationFrame(frame);frame=0;run=null;
+ shut();busy=false;won=false;toast('');shell.classList.remove('playing');shell.classList.remove('hunt');
+}
+function home(joy=false){
+ hardResetUI();
+ if(dayCheck(den))retain();
+ let top='<header>'+ib('sound',data.sound?'sound':'mute',data.sound?'Sesi kapat':'Sesi aç')+'<span class="wordmark">Bir Pati Kala</span>'+ib('guide','info','Yardım ve ayarlar')+'</header>';
+ if(!roomDone()){
+  screenEl.innerHTML='<div class="lobby">'+top+'<div class="intro"><h1>Nilüfer Yuva</h1><p>Bu çiçekten kim çıkacak?</p></div><div class="opening">'+svg('0 0 480 350',playroom())+'</div><div class="launch">'+
+  (den?'<p>Tomurcuk bir hayal bekliyor.</p>'+big('handoff','İkinci seçimi yap',bulb)+B('link','Yuva kodunu paylaş veya gir','big butter')+sub('abandon','Rengi yeniden seç'):
+  '<p>Sen bir renk seç, o bir hayal.<br>Seçimlerinizden bir yavru doğsun.</p>'+big('coop','Birlikte büyüt',heart)+B('single',icon('solo')+'Tek başıma büyüt','big butter')+B('link',icon('duo')+'Yuva kodum var','low'))+
+  '</div></div>';return
+ }
+ const u=den,rank=stage(u),q=xp(u),next=[10,32,55][rank],progress=Math.min(100,q/next*100);
+ const wish=!u.daily.food?'Bugün canım ne çekiyor, tahmin et!':!u.daily.cuddle?'Başımı okşar mısın?':!u.daily.pick?'Günün sorusunu merak ediyorum.':!u.daily.jump?'Göldeki zarfları bulalım mı?':!u.daily.bugs?'Biraz ışık toplayalım mı?':'Burada seninle olmak güzel.';
+ let nextTxt=q<10?'Kanatlar':q<32?'Işık halkası':q<55?'Son aksesuar':'Tüm süsler açık';
+ screenEl.innerHTML='<div class="lobby nest">'+top+
+ '<div class="rank">'+B('rename',petName(u)+' '+svg('0 0 24 24',line('M4 20l5-1L20 8l-4-4L5 15ZM14 6l4 4','currentColor',2)),'name')+
+ '<div class="xp" aria-label="Büyüme"><b>'+pic(heart)+q+'</b><div class="bar"><i style="width:'+progress+'%"></i></div><small>'+nextTxt+(q<55?' · '+next:'')+'</small></div></div>'+
+ '<div class="islet"><button data-do="pat" id="pet" aria-label="Yavruyu sev">'+svg('0 0 480 350',playroom(typeOf(u),rank,u.hat,u.garden,joy))+'</button></div>'+
+ '<div class="speech" id="wish">'+(joy?'Biraz daha!':wish)+'</div>'+
+ '<div class="actions">'+act('food',berry,'Besle')+act('closet',ribbon,'Süsle')+act('post',mail,u.daily.pick?'Kartım':'Günün kartı')+act('link',bulb,'Yuva kodu')+'</div>'+
+ '<div class="playbuttons">'+big('lake','Göl macerası',put(0,0,.5,cat(0)))+B('light',pic(bug)+'Işık avı','big butter')+'</div>'+
+ '<div class="foot">'+B('levels',icon('levels')+'Bölümler','low')+B('gift',pic(parcel)+'Hediye','low')+B('book',icon('mail')+'Albüm','low')+'</div></div>';
+ if(!stored)$('wish').textContent='Kayıt kapalı. İlerleme geçici.';if(joy)delight=setTimeout(()=>{if(!modal&&!playing()&&!run&&$('pet'))$('pet').innerHTML=svg('0 0 480 350',playroom(typeOf(den),stage(den),den.hat,den.garden,false))},1700)
+}
+function chooseColor(two){
+ wantsTwo=two;
+ pop('colors',bar('Bir renk seç')+'<small>1 / 2 · '+(two?'İlk oyuncu seçsin. Diğeri bakmasın!':'Tomurcuğun ilk sırrı')+'</small>'+svg('-41 -40 82 80',bulb,'pod')+
+ '<p>Göle hangi rengi bırakalım?</p><div class="opt3">'+flavor.map((name,i)=>B('color'+i,pic(el(0,0,31,31,ink)+el(0,0,27,27,tones[i][0])+el(-8,-10,9,6,tones[i][2]))+name,'option')).join('')+'</div><small>Bir sonraki seçim yavrunun şeklini belirleyecek.</small>')
+}
+function handoff(){
+ pop('handoff',bar('Şimdi sıra sende')+pic(bulb,'pod')+'<p>Renk saklandı. Aynı telefondaysanız ekranı diğer oyuncuya verin.</p>'+big('dream','Hayalimi seçeyim')+sub('link','Ayrı telefonlardayız · Kod paylaş'))
+}
+function chooseDream(){
+ pop('dream',bar('Bir hayal seç')+'<small>2 / 2 · Çiçeğin içindeki minik ne düşlüyor?</small>'+pic(bulb,'pod')+
+ dreams.map((name,i)=>B('wish'+i,pic([path('M-23 15Q-41 2 -19 -6Q-9 -33 11 -12Q32 -14 24 0Q42 11 22 17Z','#cfc1fb',ink,3),star5,el(0,0,28,28,'#ffcc66')+put(0,0,1.18,sparkle)][i])+name,'option row')).join(''))
+}
+function reveal(){
+ ding([494,659,830,988,1318],.37);
+ pop('reveal','<small>ÇİÇEK AÇTI</small>'+face(den,true)+title(petName(den)+' doğdu!')+'<p>'+flavor[den.color]+' · '+dreams[den.dream]+'</p><label class="editlabel">Bu cihazdaki adı<input id="nick" maxlength="14" autocomplete="off" placeholder="'+babies[typeOf(den)]+'"></label>'+big('adopt','Yuvaya götür')+(den.role===1?sub('returnCode','Adını kaydet ve kodu geri gönder'):''))
+}
+function rename(){
+ pop('rename',bar('Yavrunun adı')+face(den,true)+'<label class="editlabel">Bu cihazdaki adı<input id="nick" maxlength="14" placeholder="'+babies[typeOf(den)]+'"></label><small>İsim yalnızca bu telefonda değişir.</small>'+big('adopt','Kaydet'));
+ $('nick').value=den.nick
+}
+function linkRoom(){
+ if(dayCheck(den))retain();
+ pop('link',bar('Yuva kodu')+
+ (den?'<p>'+(den.dream<0?'İkinci oyuncu bu kodla katılıp hayalini seçsin. Onun yeni kodunu buraya gir.':den.role===1?'Kodunu ilk oyuncuya geri gönder. Gelen kodu alttaki alana yaz.':'Kodu diğer oyuncuya ilet. O da kendi kodunu sana göndersin.')+'</p>'+
+ '<div class="pass" id="pass" aria-label="Sana ait kod">'+encode(den)+'</div>'+sub('copy','Kodumu kopyala'):'<p>Diğer oyuncunun verdiği kodu girerek onun yuvasına katıl.</p>')+
+ '<label class="editlabel">Gelen kod<input id="incoming" autocomplete="off" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" maxlength="40" autocapitalize="characters" spellcheck="false"></label>'+
+ big('merge',den?'Kodu birleştir':'Yuvaya katıl')+'<small>İki cihaz arasında otomatik bağlantı yok. İlerledikçe birbirinize güncel kodları gönderin. Yavru, biriken kalpler ve bugünkü seçim taşınır. İsim, süsler, mektuplar ve bölüm kayıtları cihazda kalır. Kodları sadece birbirinizle paylaşın.</small>')
+}
+function sync(){
+ let fresh=!roomDone(),z=receive(den,$('incoming').value);
+ if(z.error)return toast(z.error);
+ den=z.den;retain();home();
+ if(den.dream<0){if(den.role===1)chooseDream();else handoff();return}
+ if(fresh){reveal();return}
+ ding([659,784,988]);if(den.votes.every(Boolean))post();else toast('Birleşti! Yuvada '+xp(den)+' kalp var.')
+}
+async function copyCode(){
+ let text=encode(den);
+ try{await navigator.clipboard.writeText(text);toast('Kod kopyalandı.')}catch{
+  try{const rg=document.createRange();rg.selectNodeContents($('pass'));window.getSelection().removeAllRanges();window.getSelection().addRange(rg);
+   toast(document.execCommand('copy')?'Kod kopyalandı.':'Seçilen kodu kopyala.')}catch{toast('Koda basılı tutarak kopyala.')}
+ }
+}
+function closet(){
+ const u=den;
+ function group(rows,n,k){
+  return '<div class="choices">'+rows.map(([name,price],i)=>{
+   let text=xp(u)<price?price+' ♥':i===n?'Seçili':'Dene';
+   let ill=k==='wear'?petpic(typeOf(u),stage(u),i):svg('0 0 480 350',playroom(typeOf(u),stage(u),u.hat,i));
+   return B(k+i,ill+'<strong>'+name+'</strong><small>'+text+'</small>','dress '+(n===i?'wearing':''),'',xp(u)<price)
+  }).join('')+'</div>'
+ }
+ pop('closet',bar('Süsler')+'<p>'+xp(u)+' kalp · Süsler açıldığında kalplerin sende kalır.</p><b>Aksesuar</b>'+group(toys,u.hat,'wear')+'<b>Yuva</b>'+group(places,u.garden,'land')+big('home','Yuvada gör'))
+}
+function pat(){
+ let n=daily(den,'cuddle',1);
+ retain();home(true);ding([659,880]);
+ $('wish').textContent=n?'Mır mır… +1 kalp':(['Tam şuram kaşınıyordu!','Kucağında yer var mı?','Beni en çok sen güldürüyorsun.','Biraz daha!'][Math.floor(Math.random()*4)])
+}
+const menuFoods=['Çilek','Armut','Kurabiye'];
+const foods=[berry,path('M-6 -18Q0 -32 9 -18C12 -5 29 6 18 19Q0 33 -18 19C-27 3 -8 -8 -6 -18Z','#b1dd64',ink,3)+line('M1 -21L-2 -30',ink,3)+el(7,-27,9,4,'#29ae85'),el(0,0,27,27,ink)+el(0,0,24,24,'#ffc968')+el(-11,-5,5,5,'#91504c')+el(8,-12,4,4,'#91504c')+el(5,8,6,6,'#91504c')];
+function fave(){return (den.day+typeOf(den))%3}
+function food(){
+ pop('food',bar('Piknik sepeti')+face(den,den.daily.food)+'<p>'+(den.daily.food?'Bugün karnım doydu. Bir lokma daha alabilirim.':['Minik çekirdekleri var, rengi kırmızı!','Yeşil göbekli, ince boyunlu bir meyve.','Fırından yeni çıktı. Üstü çikolata benekli.'][fave()])+'</p>'+
+ '<div class="opt3">'+menuFoods.map((m,i)=>B('treat'+i,pic(foods[i])+m,'option')).join('')+'</div><small>Günün sevdiği yiyeceği bulunca 2 kalp kazanırsın.</small>')
+}
+function giveFood(i){
+ if(i!==fave()&&!den.daily.food){ding([294]);return toast('Bir daha tahmin et. İpucuna dikkat!')}
+ const n=daily(den,'food',2);retain();home(true);ding([440,659,880]);
+ $('wish').textContent=n?'En sevdiğim! +2 kalp':'Yarına da saklayalım!'
+}
+function lake(){
+ pop('lake',bar('Göl macerası')+svg('-132 -124 264 204',pair(),'winpic')+'<p>Zarfları topla, Bal ve Gece’yi aynı yaprakta buluştur.</p><small>Yeni bölüm +3 kalp. Hedefe ilk kez ulaştığında +1 kalp.</small>'+
+ big('duo','İki kişi oyna · '+(nextFor(1)+1),heart)+B('solo',icon('solo')+'Tek kişi oyna · '+(nextFor(0)+1),'big butter')+B('trip',pic(star5)+'Günün adası · Konuk kazan','option row')+sub('levels','14 bölüm ve mektuplar')+sub('how','Kontrolleri göster'))
+}
+function nextFor(i){let k=levels.findIndex((v,j)=>!data.records[i][j]);return k<0?0:k}
+function messageBook(){
+ let arr=Object.keys(den.book).sort((a,b)=>b-a);
+ let list=arr.map(k=>{
+  const row=den.book[k],p=postcards[k%postcards.length],d=new Date((+k+20454)*86400000);
+  return '<section class="memory"><small>'+d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+'</small><b>'+p[0]+'</b><p>'+row.filter(Boolean).map(i=>p[i]).join(' · ')+'</p></section>'
+ }).join('');
+ pop('book',bar('Albüm')+'<small>'+den.visits+' ziyaret günü · '+arr.length+' kart · '+den.high+' ışık rekoru</small>'+sub('guests','Göl sakinleri · '+Object.keys(den.visited||{}).length+' / 9')+sub('levels','Bölüm mektuplarını aç')+big('post','Bugünün kartı',mail)+(list||'<p>Günün sorusuna cevap verince ilk kartın burada belirecek.</p>'))
+}
+function askPick(other=false){
+ let p=questionOf(den);
+ pop(other?'second':'first',bar('Günün kartı')+'<small>'+(other?'İkinci oyuncu · İlk cevap gizli':'Her gün yeni bir soru · +2 kalp')+'</small><p>'+p[0]+'</p>'+
+ p.slice(1).map((v,i)=>B((other?'castB':'castA')+i,'<strong>'+('ABC'[i])+'</strong> '+v,'option row')).join('')+'<small>Seçtikten sonra cevabın bugünkü karta yazılır.</small>')
+}
+function post(){
+ if(dayCheck(den))retain();
+ const v=den.votes;
+ if(!v[den.role])return askPick();
+ const both=v.every(Boolean),same=v[0]===v[1],p=questionOf(den);
+ pop('post',bar(both?(same?'Aynı şeyi seçtiniz!':'İki farklı hayal'):'Bugünkü seçimim')+pic(both?heart:mail,'pod')+'<p>'+p[0]+'</p><div class="note">'+(both?'İlk oyuncu · '+p[v[0]]+'<br>İkinci oyuncu · '+p[v[1]]:p[v[den.role]])+'</div>'+
+ (both?'<small>'+(same?'Şimdi bunu birlikte yapmanın en küçük yolunu bulun.':'İki fikri bir plana sığdırabilir misiniz?')+'</small>'+big('book','Albümde gör'):big('passphone','Ekranı diğerine ver')+sub('link','Ayrı telefonlar · Kod değiştir')+sub('home','Bugün kendime sakla'))+'<small>Cevaplar albüme kaydedilir. Yarın yeni kart var.</small>')
+}
+function coverPick(){
+ pop('switch',title('Telefonu diğerine ver')+pic(mail,'pod')+'<p>İlk cevap kapalı. Kendi seçiminizi yaptıktan sonra ikisini birlikte göreceksiniz.</p>'+big('second','Hazırım')+sub('home','Sonra cevaplayacağım'))
+}
+function cardPick(other,j){
+ if(dayCheck(den)){retain();return post()}
+ if(other&&!den.votes[den.role])return post();
+ vote(den,j+1,other?1-den.role:den.role);den.book[den.day]=den.votes.slice();retain();home();ding([659,784,988]);post()
+}
+
+function light(){
+ pop('light',bar('Işık avı')+'<div class="bugs">'+pic(bug)+pic(bug)+pic(cloud)+'</div><p>20 saniyede sarı ateşböceklerini yakala. Mor bulutlar 2 puan götürür. Üst üste her 4. ışık 3 puan!</p><small>Her 3 puan 1 kalp. Bugün alınabilecek '+(6-(den.daily.bugs||0))+' kalp kaldı. Rekorun '+den.high+'.</small>'+big('hunt','Başla',bug)+sub('home','Yuvaya dön'))
+}
+function spawn(r,now,slot){
+ let id=r.seq++,purple=id>1&&id%4===2;
+ const x=(slot%3)*33.33+17+(Math.random()-.5)*9;
+ let e=document.createElement('button');
+ e.className='mote';e.dataset.do='mote'+id;e.setAttribute('aria-label',purple?'Bulut':'Ateşböceği');e.innerHTML=pic(purple?cloud:bug);
+ e.style.left=x+'%';e.style.top='110%';$('meadow').append(e);
+ r.items.set(id,{e,slot,x,purple,born:now,time:2900-Math.min(1200,(now-r.begin)*.062),taken:false})
+}
+function frameLight(now){
+ const r=run;if(!r||r.paused)return;
+ if(!r.begin){r.begin=now;r.next=now}
+ let passed=now-r.begin;
+ if(passed>=20000)return endRun();
+ $('sec').textContent=Math.ceil((20000-passed)/1000)+' sn';
+ $('clock').style.width=(100-passed/200)+'%';
+ if(r.next<=now){
+  spawn(r,now,[1,0,2,0,1,2,1,2,0][r.seq%9]);
+  r.next=now+Math.max(365,670-passed*.017)
+ }
+ for(let [id,m] of r.items){
+  const f=(now-m.born)/m.time;
+  if(f>1){m.e.remove();r.items.delete(id);continue}
+  m.e.style.top=(104-f*113)+'%';m.e.style.left=(m.x+Math.sin(f*7+m.slot)*4.5)+'%'
+ }
+ frame=requestAnimationFrame(frameLight)
+}
+function beginRun(){
+ hardResetUI();shell.classList.add('hunt');
+ run={items:new Map(),seq:0,score:0,combo:0,begin:0,paused:0};
+ screenEl.innerHTML='<header>'+ib('pauseRun','pause','Duraklat')+'<strong id="points">0 puan</strong><b id="sec">20 sn</b></header><div class="bar time"><i id="clock"></i></div><div id="meadow"></div><div id="combo" class="speech">Sarıları topla, morlardan kaç!</div>';
+ frame=requestAnimationFrame(frameLight)
+}
+function catchLight(j){
+ if(!run||run.paused)return;
+ let m=run.items.get(j);if(!m||m.taken)return;
+ m.taken=true;catcherScore(run,m.purple);m.e.classList.add('caught');
+ m.e.innerHTML=m.purple?'−2':run.combo%4?'+1':'+3';
+ $('points').textContent=run.score+' puan';
+ $('combo').textContent=m.purple?'Bir bulut! Seri bozuldu.':(run.combo%4?run.combo+' ışık üst üste':'Süper seri! +3 puan');
+ ding([m.purple?196:523+run.combo%4*87])
+}
+function pauseHunt(){
+ if(!run||run.paused)return;
+ cancelAnimationFrame(frame);run.paused=performance.now();
+ pop('paused',title('Kısa mola')+pic(bug,'pod')+'<p>Skorun '+run.score+' puan.</p>'+big('resume','Devam et')+sub('home','Puanı bırak ve çık'))
+}
+function resumeRun(){
+ if(!run||!run.paused)return;shut();
+ let dt=performance.now()-run.paused;
+ if(run.begin){run.begin+=dt;run.next+=dt}
+ for(let m of run.items.values())m.born+=dt;
+ run.paused=0;frame=requestAnimationFrame(frameLight)
+}
+function endRun(){
+ let s=run.score,old=den.high,award=awardRun(den,s);retain();home();ding([440,554,659,880]);
+ pop('result',bar(s>old?'Yeni rekor!':'Işık avı')+face(den,true)+'<h2>'+s+' puan</h2><p>'+(award?'+'+award+' kalp':'Her 3 puan bir kalp. Günlük sınır 6 kalp.')+'</p><small>En iyi skorun '+den.high+'</small>'+big('hunt','Tekrar oyna')+sub('home','Yuvaya dön'))
+}
+function gifts(){
+ pop('gift',bar('Hediye hazırla')+pic(parcel,'pod')+'<p>İlk buluşmada bir doğum günü pastası ya da 14. bölümde özel bir mektup bırakabilirsin.</p>'+
+ (data.birthday?big('giftStart','Hediye oyununu başlat',parcel):'')+big('birthday','Doğum günü · 1. bölüm')+B('note',icon('mail')+'Son zarf · 14. bölüm','big butter')+
+ (data.birthday&&data.records[1][0]?sub('cake','Pastayı yeniden aç'):'')+'<small>İkisi de bu cihazda, iki kişilik oyunda açılır. Mesajlar yuva koduna eklenmez.</small>')
+}
+function birthday(){
+ pop('birthday',bar('Doğum günü notu')+'<p>İki kişilik ilk bölümü tamamladığınızda mumlu pasta gelecek. Notun muma dokununca açılacak.</p><textarea id="card" maxlength="240" aria-label="Doğum günü dileği" placeholder="İyi ki doğdun! Seninle ilk kez…"></textarea><small>Boş kaydedersen sürpriz kapanır. Bu cihazı kullananlar notu okuyabilir.</small>'+big('bdaySave','Kaydet')+sub('demoCake','Örnekle önizle'));
+ $('card').value=data.birthday||''
+}
+function candle(sample=false,fromGame=false){
+ pop('candle',title(sample?'Örnek sürpriz':'Bir dilek tut!')+
+ B(sample?'blowSample':fromGame?'blowGame':'blow',svg('-53 -65 106 105',cake+'<g class="flame">'+flame+'</g>'),'cake','Mumu söndür')+'<p>Hediyeyi açmak için muma dokun.</p>'+sub(sample?'birthday':fromGame?'standardWin':'home',sample?'Düzenlemeye dön':fromGame?'Bölüm sonucunu gör':'Kapat'))
+}
+function blow(sample,fromGame){
+ ding([523,659,784,880,1046,1318],.34);
+ pop('bday',title('İyi ki doğdun!')+svg('-58 -52 116 94',cake+put(-41,-30,.89,sparkle)+put(32,-40,1,sparkle),'pod')+'<div class="note" id="personal"></div>'+big(sample?'birthday':fromGame?'standardWin':'home',sample?'Notuma dön':fromGame?'Mektubu da aç':'Yuvaya dön'));
+ $('personal').textContent=sample?'Bu gölde dilek tutmak serbest. İlk dileğim, seninle daha çok gün batımı.':data.birthday
+}
+function awardPuzzle(){
+ earned=0;reached=0;
+ if(!roomDone())return;
+ const old=record()[idx],prev=stage(den);
+ if(!old)earned+=add(den,3);
+ if(log.length===goal&&old!==goal)earned+=add(den,1);
+ earned+=daily(den,'jump',1);if(stage(den)>prev)reached=stage(den);
+ retain()
+}
+function guide(){
+ pop('guide',bar('Nilüfer Yuva')+'<div class="details"><p><b>İki sır, tek yavru</b><br>Renk ve hayal birlikte 9 yavrudan birini belirler. Tek başına ikisini de seçebilir, aynı telefonda sırayla oynayabilir veya yuva koduyla iki cihazı eşleştirebilirsin.</p><p><b>Büyüme</b><br>10 kalpte kanatlar, 32 kalpte ışık halkası açılır. Sevmek +1, beslemek +2, günün kartı +2, günün ilk bulmacası +1 ve ışık avı günde en fazla +6 kalp verir. Günün adasını çözerek +3 kalp ve bir göl sakini kazanırsın. Ara verirsen kalp kaybetmezsin.</p><p><b>Kayıt</b><br>'+(stored?'İlerleme bu cihazda tutulur.':'Kayıt engelli. İlerleme bu oturum sonunda kaybolabilir.')+' Cihazlar arası ortak kalpleri birleştirmek için her seferinde yeni kod değişin.</p></div>'+sub('how','Göl macerası nasıl oynanır?')+sub('privacy','Kayıt ve gizlilik')+big('close','Tamam'))
+}
+function houseCmd(a){
+ if(/^friend[0-8]$/.test(a)){friend(+a[6]);return true}
+ if(run&&a==='close'){resumeRun();return true}
+ if(a.startsWith('mote')){catchLight(+a.slice(4));return true}
+ if(/^color[012]$/.test(a)){den=denNew(+a[a.length-1]);retain();home();if(wantsTwo)handoff();else chooseDream();return true}
+ if(/^wish[012]$/.test(a)){den.dream=+a[a.length-1];retain();home();reveal();return true}
+ if(/^treat[012]$/.test(a)){giveFood(+a[a.length-1]);return true}
+ if(/^cast[AB][012]$/.test(a)){cardPick(a[4]==='B',+a[5]);return true}
+ if(/^(wear|land)[0-4]$/.test(a)){
+  let i=+a[a.length-1],hat=a.startsWith('wear');
+  if(xp(den)>=(hat?toys:places)[i][1]){if(hat)den.hat=i;else den.garden=i;retain();home();closet();ding([784])}
+  return true
+ }
+ switch(a){
+ case 'guide':guide();break;
+ case 'trip':dailyMenu();break;
+ case 'trip0':case 'trip1':duo=a==='trip1';currTrip(true);start(14);break;
+ case 'guests':guests();break;
+ case 'coop':case 'single':chooseColor(a==='coop');break;
+ case 'abandon':if(den&&den.dream===-1){den=null;retain();home()}break;
+ case 'handoff':if(den.role===1)chooseDream();else handoff();break;
+ case 'dream':chooseDream();break;
+ case 'adopt':case 'returnCode':den.nick=$('nick').value.trim().slice(0,14);retain();home(true);if(a==='returnCode')linkRoom();else toast('Yavruya dokunarak onu sevebilirsin.');break;
+ case 'rename':rename();break;
+ case 'link':linkRoom();break;
+ case 'copy':copyCode();break;
+ case 'merge':sync();break;
+ case 'food':food();break;
+ case 'closet':closet();break;
+ case 'pat':pat();break;
+ case 'post':post();break;
+ case 'passphone':coverPick();break;
+ case 'second':askPick(true);break;
+ case 'book':messageBook();break;
+ case 'lake':lake();break;
+ case 'light':light();break;
+ case 'hunt':beginRun();break;
+ case 'pauseRun':pauseHunt();break;
+ case 'resume':resumeRun();break;
+ case 'gift':gifts();break;
+ case 'giftStart':duo=true;start(0);break;
+ case 'birthday':birthday();if(birthdayDraft!==null)$('card').value=birthdayDraft;break;
+ case 'bdaySave':data.birthday=$('card').value.trim().slice(0,240);birthdayDraft=null;save();home();toast(!stored?'Not bu oturumda kalacak.':data.birthday?'Pasta hazır. İki kişilik 1. bölümde açılacak.':'Doğum günü notu kaldırıldı.');break;
+ case 'cake':candle(false,false);break;
+ case 'demoCake':birthdayDraft=$('card').value;candle(true,false);break;
+ case 'blowSample':case 'blowGame':case 'blow':blow(a==='blowSample',a==='blowGame');break;
+ case 'standardWin':victory();break;
+ default:return false
+ }
+ return true
+}
+let birthdayDraft=null;
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&run&&!run.paused)pauseHunt();
+ if(!document.hidden&&!modal&&!playing()&&!run&&dayCheck(den)){retain();home()}
+})
+
+const calendar=[".Ao..oo.o..ooBo.o*oooo.*.", "oooooAoo....oo*ooooooB.oo", ".o...oAo.o*.oo*o.oo.oo.B.", "oo*ooA..oo*ooo.oo..oooo*B", "ooB*ooooo.o.o..oo..o.Aooo", "ooBo**oo.oo..ooAooo..oooo", ".oooB.*oo.ooo.ooo.ooooA**", "A*oo.o.ooo*o.Bo.ooo.oooo.", "ooooBooo.ooooo.ooA.o..*oo", "oooooooooo.*.o.oA*..ooooB", ".Aoo.*o*...oooBooo*...o..", "*o..ooooooo..Booooo.Aoooo", "oooo.o..oo.*ooooAoo.*oooB", "*.oo.*oooo.o.ooo*.ooA.ooB", "Aoo*oo..ooo..oooB.*.oooo.", ".o*ooo..oBo.oo.A.o.oooooo", ".oo.oooooo*.*..Aoo.o..oBo", "A.ooooooo..oo*.oo*.ooB*oo", "Aoooo.ooooo*oo.o..Booooo.", ".oooB.o.**ooooo.A..oooo.o", "oooA*ooo.o*oo.o*o.oB.oo.o", "oo....Aoooo.o.B*oo*oo.oo.", "ooooB*o.ooAo.ooooooo...o.", "oo.o.oooo..*oBo.ooooA*ooo", "..o*ooooBoo.*o..*oooAo.o.", "o..*.o.Bo.oooo.o.o..Aoooo", "..oBoooo.oo.o*o..*...oAoo", "oAo*o*o.ooo*.oBooooo..o.o", ".*..Booo*o.ooooooo..o.A..", "..ooooA.oo.oooo.*ooo..ooB", "ooBoooooo.A*o..oooo*.o.oo", "Ao*..ooo.o.o.*oooBoo.ooo*", "*oo..o.oB.o.ooooooo.A.ooo", "o*oo..oAo.*o.o.oo.oB..ooo", "oo.*.oooBoo*.ooo*.ooA..oo", ".o**ooooBooo....Ao.o.oooo", "oAooooo..ooo..*oooo.ooBo.", "oo...*oo..o.o..A..oBoo*oo", ".oo..ooo..o.**.Ao.oB*oooo", "*o.oo.oo.o.oo.ooooBoAooo.", "..o*.Aoo..ooooo*.oo....B.", "o.oo.o.Bo.*oo....*o.oAo*o", "Ao.oooooo.o.oooo*.oo.o.*B", ".o...ooA*oo.ooo..o.ooooB.", "ooo.oAoooo*oo...oo*o...B.", "..oBoooo*o.Ao..oo*oo.oo*o", "oo.Booooo.oooo*o.o.o..Aoo", "..Booo*o..o.*o..oooo.Aooo", ".ooo...o*.Aoo*o.oo.B..o.*", ".o*ooooo.ooo.ooAo.o.o*.oB", "oo...o*oBoooooo.oooooA.oo", "oo*..o.oooAoooBoo.*oo..o.", "oooo.Aooo*o.oo*.oBo..o*..", ".ooooo..o.oo.ooAo..Boo*oo", "ooo.o..ooBo*..oAoooo.o*oo", "o.*ooooB..o.oo*Aoo..o.oo*", ".oooooo.o.*Ao.*ooooo..oB.", "*oB..oooo.oo.ooo.oo..Aooo", "*..oooo..ooAoooo*.oooooBo", "Aoooooo.oB.ooo..oo..*oo**", "oo...ooooBoooooAooo..*.o.", "o.ooooB*..ooo.oo*oooAo...", "oAoooo*oooo...o*..oo*oooB", ".o*.o.o.oo.A..o.o*oB..ooo", "oooo.oo.BoAoo.o.o..o*oooo", "o*o..ooAooooo.oooo.B.oo.*", "ooooo.**.oAoooo.ooo..ooB*", ".oooooo*.B.oooooA.o.o.ooo", "ooBo.o.oooA.ooo..oo*ooo*o", "o...Booo*oAo..oo*oo*o...o", ".Booooooo.ooo.*A.ooo.o*oo", "oooo..*.B..oo...ooo...Aoo", "..Booo*..ooo*ooAoooooo..o", "ooAo.o..oooo..ooo.Bo*oo**", ".ooBo..o.oooooo.oAooooo*.", "oAooooo*.ooooo..*..oooooB", "*o..o*ooooAo.oo..o*Boooo.", "oooo...ooBooo*ooA*o.o.ooo", "..ooo.o.oo.oo*BAo.ooooooo", "oooo..ooBo.o..o.oo**Aoooo", "oAoo.ooo*oo.oo.o....**ooB", "oo*ooo.oo...Ao.oooooooooB", "oooo.Ao.o*oo.o*ooo...B...", ".oo...*.oBooo.oAo*oo*ooo.", ".o.oBoooo.o..*.ooo*.A..oo", "ooBo.oo.oo..ooo*Aoo.oo.oo", "oooBooo..*o.ooooA*o.oo.oo", ".*oo.oBo*oo.*oo.ooooAo...", "o...oAoooooooB.*ooooo.ooo", "oooBo*ooooo..*ooo.o.o.Aoo", "ooooo..o.Bo.ooo*Ao..*o*oo", "oooooo*.o.oA....oo....*oB", "Aoo.o*oooooooo.o.oBo...oo", "o.oo.ooAo*o*o..o.ooB..o..", ".o....oo*.*..ooAooo.o..*B", "Aoo*oo.oo.oooo.oo.ooooB..", "ooo.o.o*oBoooo..o.oo*A..o", "oo.Booo*.ooo*oo.*..o.oAoo", "o.o.ooooooA.ooooo.*.ooBo*", "*ooBoo...ooooo.ooo.o.oAoo", "oo.oBo..o.oo.oo*oo*.oAo..", "*..*Boo..ooA.oooooo.ooo*o", ".oBo.oo*ooo.o.oAooo.ooooo", "o.oooooooBo.oooooo*o.*A..", "ooo.BoAo*ooo**o.oooo..o.o", "o*.oBoo.*ooooo..ooo.oAooo", ".oo*ooooooo.ooBo..ooA...o", "oAo.ooo.*oo.oo.*oo.o..oBo", "o.oo.oooooooo.*oA.o*oo.*B", ".ooo.Aoo..o*oo..oooo.ooB.", "Aoo*ooo.oo.ooo.oBo..ooo*o", "o..ooA.ooBooo*.oo.*ooooo*", "oooooo.ooB.o.oooA*ooo*o..", "o*Aooo.ooo.oooo...Booooo.", "oAoo*o.ooo..oooooBo...*..", ".ooB*.*o.o.o*o..o.o.ooAoo", "oooo.oooo.oo.oB*.oo...Aoo", ".o..oo*Aoooo.oo..o*o...oB", ".ooBo**oooo..oooo.o.oAoo*", "ooooooo...Aoooo*oo*B.oo.o", ".oAoooooo.ooo.B.o*oo.oo.o", "..o.o.*o.oAoo.o.*oooooB.o", "o.o.*o.oo*A.ooB*oo.o..ooo", "oo..oo..ooo.ooooooooA.*oB", "oA.o.oo.oooo..oooBoo*o.o*", "*o.o.Ao.*.oo.Boooo.oo.oo*", "oooAoo*o*.ooo.oooooo...oB", "o*....oAooooo.o.oooo.o.B.", ".*..o.oA*oooooo.o.o.oooB.", "o..oooAooo..o.oo*o*.*ooB.", "Aoo..ooooo.ooo.o*oooooo.B", "o..*o*oBo.oooo.A.o..o.ooo", "oooBo.oo*o..*oo.A.*o.oooo", "...o.oooo.o*ooBA*oooooooo", ".o*ooooo.B.oo..ooooooAooo", "oBo..o.o.o..*oo.oo*oAoo..", ".ooAo*.oooooo*oo*o.Bo..oo", "o.o..ooo.o.o..BoAooo.*o.o", "oo..*ooAooooooo*oo.B...oo", "..**o.oo.oo.ooBAoooo.*o..", "o.oooooo...oooB..oo*oAo*.", "oBoooo.oo*oo..oAo.o..oooo", "oAo.oooo.*.*.oBooooo.o..o", "..**oAoooBo.*ooo.oo..ooo.", "*oooooA..ooo.oBoooooo.o.o", "oAooo.oooo*o.Boo*..o.oooo", "*ooo.oo.*Bo*o.oo...oAoooo", "ooooooo.o.Aooo*..oBo.*o..", ".ooo.oo.ooooA..o*oooo.ooB", "oooBooooo.*..*ooooooAoo..", ".A.oooo.o*.*oo.oooo.*.B..", "..oo.oAooo.o.oB..o.ooo*oo", ".o*Aooooo*..oooooo..o.ooB", "oo...**o.BoAooooo.ooooo*.", "oo.oBo.ooo*ooo*oA.o..oo..", ".o...Aoo.o..ooooooBo*oo.o", "oo*o.Aoo..ooooo.*o.o.oooB", "o.ooBo*oooo.A...oo**oo.oo", "..o.oooooo.oo.B.Ao.ooo*.o", ".oAo...ooo.oooBoo..oo*o*o", "oAoo*o.ooooo.oooo...o**oB", "oooo.o.oBoo.o*oAoo*.o.ooo", "oBoo*oo..ooooooo..ooA.oo.", "oB.o*oooooo.o.oAooo*.ooo.", "Aoo*.oo*oooo.oo.oBoo.oo.*", "A..ooooo.*ooo.B..oooooo.o", "oA.o.oo.*.oo*oooo..B.oooo", "....oA*oooo..ooo*oB*ooo.o", "o.Booo...o*o*ooAoooo..ooo", "oooo.o*.ooo.oo.oooBoA.o.o", ".oo*oAooo*o.oB...oooooo..", "..B.*.ooooooo*ooAo.ooo.o*", "o*oooAooo..o..oooBooo.oo.", "ooo.o*oo.Bo.oooooAo..oo*o", ".ooAooo*o*..o.*oooo.ooooB", "oo.o.*oooBooooo.o.o.*ooAo", "Aooo.oo.oo.ooooooo.oo.B*o", "o.Aoo*o.o..o*o.oooooooooB", "..o.oooBoo.*o.o.ooo**Aooo", "..o.o.ooBoo...ooooooAo.*o", "o*..B.ooooAoo*o.oooooo...", ".ooA...ooo.oo*o**o.o..ooB", "o..o.A.ooo*oo..o*o.B.oooo", ".ooBo.o..ooAooo..oo*ooo.o", "o.o*.oAo.*..ooB.oooo.oooo", "oooB..o*oo.o..oA*...oo*oo", "oooo.o.oo.*.oo.A.oooo.o.B", "ooo.o..o*oooo*oAo.o.oo.oB", "*.oooo*ooBo..ooo*A.oo..oo", "oo.oo.o*o*Ao.ooo.ooooo.B.", "oA..oo.o.oooooo.o.oo*oBoo", "o.o.oo.ooBoo*o..oAo.o*ooo", "oo*oBoo.oooo.*o.o.o*oA.o.", ".oo.oo.oBoooooo.o.ooAo*oo", ".oooo*.o.oA...oooooooo.*B", "oo*B.*.oo.ooo.oooA.ooo*oo", "*A.oooooo.ooooBoo*.ooo...", "Ao.oo*oo.o..ooBo.oooooooo", ".ooBo.o.oo...oo*.o.oAooo*", ".oo.ooooooo*oo*o*ooBA..o.", ".oAo*.ooooo.oo.oo.o..oooB", ".oAoooo.*oo*.oBooo.o.ooo.", "AoooB.*o*ooo...oooooo...*", "o*oo.o.oooA.ooo..o*B.oooo", "oo....ooooooooBo*oooo.Ao.", "*o.*ooo.Bo.oo.ooAo.o.oooo", "o.oooo.oo.A..*ooo*Booo..*", "ooo.oo.o*o.oooooA.o.ooooB", "o*Bo.o.o.oo.oo*oAo.o.o.oo", "ooo*..o*.o*.oooooooBAooo.", "...oBoo*oooooo.oo*o.o.oAo", ".oooBAoooo.ooo.oo*o.ooo..", "ooo.B*Aooooooooooo.o...o*", "...o.*oB*..ooo.*o...Aoooo", ".oooBooo..Aoo.o*o.oo.oooo", "o.o*Booo.o.*.ooooo.oA.ooo", "o*oooooooBo.ooo..*o.Ao*o.", ".ooB.o*oo.ooooo.oo*oAo..o", ".oooo..ooBoooooAoooo*o.o.", "o.o**oo.o.oooooA..oooooBo", "o.o.oo.o*oAoooooo.o*.*oBo", "..*o.A.o.oooo.oooooB.oo.o", "ooo.o..ooooooooo*oo*A.o.B", "oooo.o.oBoooo*.A.*o.oo.*o", "oooo.oo..ooAoooo*..*o.oBo", ".o..o.oBoo...ooooooo*Aoo.", "oo.oB.Aooo.o*.ooo..o.o*o.", "oAooooo.*oo.o*ooo.oo*o..B", "Ao..*.o.oo.ooooooo.Booooo", "o.oooA*ooo.*.oooo.o..o.Bo", "o.oo**.o.Boo..ooAoo*o.ooo", "....*Ao*oo.oo.oooBooooo..", "oooooooo*oAoo...oo.o.ooBo", ".*oB..oooo..o.o.Aoo.oo*oo", "oooo...oooo*A**oooo..oooB", "oA.ooo.ooBooo*ooo...ooo..", "Aoo.oo..o*ooooBo...*o..oo", "o.Bo.oo*.o..*.o*.oooAoooo", "oooBo.o.oo.o.o*oAoo.o.o*o", "A.oooooo.o..o..ooooo.Bo*o", "Aooo..oooo...*o.oooBooo*.", ".*A*.*o.oooo.o.oooo.o.oBo", "..ooBoo.o..Aoo...o*ooooo.", "ooooooo.oB.oo.o*oAoo.o*.o", ".Ao..oo*.ooo*oo*oooBoo...", "o.o..*oBooo..o.o..o.*Aooo", ".oooBooo.ooo.oo*.Aoooooo.", "oo.oooo.ooooAo.*o*o.oo.oB", "*.oB.o.ooo*ooo.*Aooo.oo.o", "Aoooo..o.oooB.o..o*o...oo", "*oo*o.o..Boo..oo.Aoooo...", "o..*Boo*o..ooooo*.o...oA.", ".oooo.o.Bo.ooooAoo.ooo*o*", ".oA..ooooo.oo.Bo...*ooooo", ".o*.B.o.oo.ooooA..ooo*ooo", "..oo.o*Aoooo**.o.ooooo.Bo", "oooo.ooo..ooo*oo..oBAoo.o", "ooooo.o.*oooo.o*.o.BoAooo", "o.ooBooo.ooooo*.A*oo.o.*o", "Aooo.ooooo..ooBooo**ooo..", "o.ooooooo.o.*Bo.o..ooAooo", "oo.o..oBo*....*oooooAo.o.", ".oooooo.o.o**.oA.oooo*ooB", "..Bo.ooo*oAo.ooooooooo...", "Aooo.oo.oo.o.oo*o.o*oo.B.", "oo..oAo.o*.o*oB.o.oo.o*o.", "A*ooo.oo..*o.oo.oooo.Bo.o", "o.oo.oAoooo..oBoo.o.*o...", ".oo.o**.ooA.ooooo.ooooooB", "o*oooA..*Bo.oooo.o*.ooooo", "oo..o.*o.oooooBoAoo.o.oo.", "Aooo.oooo.ooo*ooo..oooB*.", "oo...ooooo.o.*oo.ooBA**oo", "oooo.Ao...o.**.ooooB.oooo", "..o.o.oo.ooooB*Aoooo...oo", "Aooooooooo..o.*..Booo*o.o", "o..o.ooo**Ao...*.oB.oooo.", "ooo.oooBooo..ooo.o*o.Aooo", "..Bo*ooooooo..o.ooo*.A...", "..oooAooo.**o.Bo.ooo...*o", "o.o.oooA*o.ooooo*oo..o.oB", ".oAoo.oo.o*...oooooo.o.Bo", "o.o.oo.o.Booo*ooA.*ooo.oo", "oA*ooo.o.Boo.o*o*o..ooooo", "o.oB.*.ooooA..o.oooo.o...", "..oo.ooAo*..o.o.oo.o*ooB.", "Aoo..oo*B*o..oooo.*ooo.o.", "*Ao*oooooBo.oooo.o..o.ooo", "..ooo..oo.ooo*oAooo....oB", "o.oo.oAoooooo.Booo.o*.o*o", "oAooo*o..B..oooo..o*ooo*.", "o.ooo*oBoo...o.ooooo.Ao.o", "A.*oooo.*ooooBoooo..ooo..", "..ooBoooo.o...**Ao*oo..oo", "Aoo*.ooo..oooBo.o*...oo..", ".ooo.ooooBoAooooo*oo.o...", "o*oooooo.ooAo.o.o*o.oooB.", "ooBo.oo..oAo.o*.o*oo.oo.*", "*oo.oo.ooBooooo.A.oo.oooo", ".oooB.oo.o.*Ao..ooo...oo*", ".oo.Booo.oo.oooA..*o.o*o*", "oAooooo.o**o.oBoo.oooo.o.", "Ao.oB.o.oo.oo*..o.o.oo.o.", "o*.oo.oooooo.oBo*ooo.oA.o", "ooooo..A*o.o*oooo..o*oooB", "oo*.o.o.ooooooooAooo..ooB", "o.Ao.oooooo..o*.o.oo.ooB*", "oooooooB.o.o.*.oo*o.Aooo*", "oooooA*.o.o.oo.o*.oB.o.oo", ".o.o.oA.ooooooBo.oo.o*o..", "ooBo.oo.*oo.oo.*ooooAooo.", "oo*ooo..o*o.o.Bo.o*ooAoo.", "o.*oooA.o..oooo.ooBooooo.", "..o*oAooo...o*o..oo...ooB", "..*.o.A*oo.o.o...oBo*oo.o", "..o*o.ooo.A*oo...ooo..o.B", "..oA.ooooo.ooo.ooooBo*ooo", "A*o*.ooooooo.oo.o.Bo...oo", "..o*o.Aooo.o.oB..o*o.*ooo", ".o..o.oooBoAo.oo..ooo*.o.", "o*oo.A.ooBoo.ooo*o.oo..oo", "o*ooBo*..oo*oooooAoo.oo..", "..oooAooo.oooBoooo*.*oo..", "o.o*.Aoooo.oo.o..o.o..B.o", "Ao..ooo.oo.oooo*ooBo...*o", "ooo.B.Ao.ooo.oo*o*ooooo.*", ".oooo*o..oooo..A.o...ooBo", ".Ao...o.*o.ooo*ooBo.oo...", "..B...ooo..o.*.Aoo**o.o.o", "..oo*oo.ooooAo*ooooo.o.oB", "..*.oo.o.ooooooA..oo.oooB", "o*oB..*.oo.ooooooo..Aoo..", ".o..oAo.o*.oooo**..ooB..o", "oBoo.o.ooooo.ooo.oooAoo.*", "A..oooooo.*oo.Bo.o*o..ooo", "Aoooo*oo.o.o..*o*o.ooBooo", ".oAooo*.*oooo.oo.oB.ooooo", "ooB.ooo.o*ooooo.oooooA.o.", "oAoo.o.ooooo*.oooBoo.o.*o", ".ooo...**oAoo.Boooooo*ooo", "*Ao.oo.oooo...oo.Boooooo.", "oA.o..o.oooooooooooB**..o", "*.Boo*ooooooooo..*ooAoo..", "oo..BoooooooAo*oo..oo*.oo", "o..o.oAooo..oo.o.oo.oooB*", "oo.oB.ooooA.o..oooo.o**o.", "*o.oB.oooo*oo.o*.ooo.ooAo", "*ooooo..o..oooBoooooAoo..", "oBo.oo.ooooo**oo..o.A..o.", ".Ao*ooo.*o.oooooo.o.oo*Bo", "o*A*oooo.o....Bo...oooooo", ".o..oooooBAooo*ooooo..ooo", "ooo.*oAoooooooo.ooBo..o.*", "oooooA*o.o..oo*o*o..oBooo", "A..ooooooooo..oo.ooo.*o.B", ".o.oo.ooBo.o.o..Aoo.o**oo", "o.oB.oo**.A.oo....o..oo*.", "oooo.o.oo.**Aoooooo.oo.oB", "oo.*ooAoo.ooooo.oo.oooB.o", "oAoo*....Bo.*oooooooooooo", ".*o*.Aoo...o.ooo*.B.ooooo", ".o.oB.Aooo.o*.oooooo..ooo", "ooooo..o..Aoo...*oo..*.B.", "o.ooooA.o*oo.oo*ooBo*..oo", "ooooo.o.oB.*o...*ooo.o.Ao"];let tripDay=0,tripMap=[];
+const visitors=['En yüksek bulutu yastık sanıp üstünde uyuyakaldı.','Fiyonklarını kaybeden yıldızlara yenilerini bağlar.','Uyurken mırıldandığı tek şarkıyı kimse uyanıkken duymadı.','Sabahın ilk çiy damlasını bulmak için herkesten erken uyanır.','Gölde bütün ateşböceklerini isimleriyle tanır.','En sevdiği fıstığı her gün başka bir saksıya saklar.','Bir gün ayı yakalamak için dokuz bulut üst üste koydu.','Karanlıkta kalan yapraklara yolunu gösterir.','Dünyanın en küçük pastanesini iki yaprak arasına kurdu.'];
+function currTrip(force=false){
+ if(!tripDay||force){tripDay=stamp();tripMap=calendar[tripDay%calendar.length].match(/.{5}/g)}
+ return terrain(tripMap)
+}
+function dailyMenu(){
+ dayCheck(den);const now=stamp(),history=den.trips?.[now]||[0,0],v=now%9;
+ pop('trip',bar('Günün adası')+petpic(v,0,0,true)+'<p>'+babies[v]+' seni bekliyor. Bugünün bulmacasını çöz ve bu göl sakininin kartını kazan.</p><small>Her sabah yeni bir rota · 365 harita</small>'+big('trip0','Tek kişi'+(history[0]?' · '+history[0]+' hamle':''))+B('trip1','İki kişi'+(history[1]?' · '+history[1]+' hamle':''),'big butter')+sub('guests','Göl sakinleri'))
+}
+function dailyScore(){
+ let oldScore=den.trips?.[tripDay]||[0,0];
+ let prev=stage(den);
+ earned=oldScore.some(Boolean)?0:add(den,3);
+ earned+=daily(den,'jump',1);
+ reached=stage(den)>prev?stage(den):0;
+ den.trips=den.trips||{};oldScore[+duo]=Math.min(oldScore[+duo]||Infinity,log.length);
+ den.trips[tripDay]=oldScore;den.visited=den.visited||{};den.visited[tripDay%9]=true;retain()
+}
+function tripWon(){
+ const v=tripDay%9;
+ pop('win',title('Bugünün konuğu · '+babies[v])+petpic(v,1,0,true)+'<small class="pill">'+log.length+' hamle · Hedef '+goal+(earned?' · +'+earned+' kalp':'')+'</small><div class="note">'+visitors[v]+'</div>'+big('guests','Göl sakinlerini gör')+'<div class="winact">'+sub('restart','Yeniden')+sub('home','Yuvaya dön')+'</div>')
+}
+function guests(){
+ let v=den.visited||{};
+ pop('guests',bar('Göl sakinleri')+'<small>'+Object.keys(v).length+' / 9 · Her gün başka bir konuk</small><div class="choices">'+babies.map((name,i)=>B('friend'+i,(v[i]?petpic(i):pic(bulb))+'<strong>'+(v[i]?name:'?')+'</strong>','dress '+(v[i]?'wearing':''),'',!v[i])).join('')+'</div>'+big('trip','Günün adası')+sub('home','Yuvaya dön'))
+}
+function friend(i){
+ pop('friend',bar(babies[i])+petpic(i,1,0,true)+'<p>'+visitors[i]+'</p>'+sub('guests','Göl sakinleri'))
+}
+
+
+home();
+
+</script></body></html>
